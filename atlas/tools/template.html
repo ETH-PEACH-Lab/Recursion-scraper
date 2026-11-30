@@ -120,6 +120,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,40px);l
   .tables{align-items:stretch}.dt,.dt tbody,.dt tr,.dt th,.dt td{display:block;width:auto}.dt thead{display:none}.dt th.cc,.dt th.dc{border-right:none;width:auto;max-width:none}.dt th.cc{border-bottom:1px solid var(--rule)}.dt th.dc{background:var(--sub);padding:6px 14px;border-top:none;border-bottom:1px solid var(--rule)}.dt td.kc{border-top:none;border-bottom:1px solid var(--rule)}.dt tbody tr:last-child td.kc{border-bottom:none}
   .ic svg{width:96px;height:46px}.lb-stage{grid-template-columns:minmax(0,1fr)}.lb-stage .nav{display:none}}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}}
+.reading-guide{font-size:14px;line-height:1.6;max-width:1000px;margin:14px 0;color:#424955}
+.focus-note,.boundary{font-size:14px;line-height:1.6;padding:10px 12px;background:#eef4fb;border-left:3px solid #2F64B0;border-radius:4px}.focus-note div{margin-top:5px}.shared-note{font-size:13px;line-height:1.5;color:#555}.ex-codes>span{font-size:13px}
 </style>
 
 <div hidden>__DEFS__</div>
@@ -128,6 +130,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,40px);l
     <div class="topline"><h1>__TITLE__</h1><a class="lang" href="__LANGHREF__" hreflang="__LANGCODE__">__LANGLABEL__</a></div>
     <div class="filters" id="filters" role="group" aria-label="__FILTERLABEL__"></div>
   </header>
+  <p class="reading-guide" id="reading-guide"></p>
   <div class="tables" id="grid"></div>
 </div>
 <div id="layer"></div>
@@ -168,7 +171,7 @@ const newB = n => '';  // the “new” badge was dropped
 function rowBtn(c, cls){
   const n = examplesFor(c.id).filter(passes).length;
   return `<button class="row ${cls}${n ? '' : ' dim'}" data-id="${c.id}" aria-label="${esc(c.name)}: ${T.nEx(n)}">
-    <span class="txt"><span class="nm"><span>${esc(c.name)}${newB(c.new)}</span><span class="tags">${tagsFor(c.id)}</span></span>${c.desc && cls !== 'subrow' ? `<span class="ds">${esc(c.desc)}</span>` : ''}</span>${icon(c.icon)}</button>`;
+    <span class="txt"><span class="nm"><span>${esc(c.name)}${newB(c.new)}</span><span class="tags">${tagsFor(c.id)}</span></span>${c.desc ? `<span class="ds">${esc(c.desc)}</span>` : ''}</span>${icon(c.icon)}</button>`;
 }
 const hasAny = id => examplesFor(id).length > 0;  // hide codings with no example in any source
 function itemHTML(c){
@@ -195,6 +198,7 @@ function tableHTML(ds){
   return `<table class="dt"><thead><tr><th>${T.hConcept}</th><th>${T.hDim}</th><th>${T.hCode}</th></tr></thead>${body}</table>`;
 }
 function render(){
+  $('#reading-guide').textContent = T.guide;
   const cols = [...new Set(DATA.dims.map(d => d.col))].sort((a, b) => a - b);  // one table per column, stacked
   $('#grid').innerHTML = cols.map(k => tableHTML(DATA.dims.filter(d => d.col === k))).join('');
   const counts = {}; for (const e of DATA.examples) counts[e.src] = (counts[e.src] || 0) + 1;
@@ -236,6 +240,7 @@ function openSheet(id, keep){
   <aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
     <div class="sheet-head"><div class="sheet-top"><div><div class="eyebrow">${esc(path)}</div><h3 id="sh-t">${esc(m.name)}${newB(m.new)}${m.en ? ` <span class="en">${esc(m.en)}</span>` : ''}</h3></div><button class="x" data-close aria-label="${T.close}">×</button></div>
       ${desc ? `<p class="ds">${esc(desc)}${kids.length ? T.includes(kids.map(esc)) : ''}</p>` : ''}
+      ${m.distinction || (m.parent && m.parent.distinction) ? `<p class="boundary"><b>${T.boundary}</b> ${esc(m.distinction || m.parent.distinction)}</p>` : ''}
       <div class="count">${T.count(list.length, imgN, active.size > 0)}</div></div>
     <div class="sheet-body">${body}</div></aside>`;
   if (!keep) $('.sheet .x').focus();
@@ -244,10 +249,12 @@ function openSheet(id, keep){
 function exHTML(e, i, cur){
   const src = SRC[e.src];
   const codes = e.codes.map(c => `<button data-goto="${c}" class="${coversOf(cur).includes(c) ? 'cur' : ''}">${esc(META[c].name)}</button>`).join('');
+  const matches = e.codes.filter(c => coversOf(cur).includes(c));
+  const focus = matches.map(c => `<div><b>${esc(META[c].name)}</b> — ${esc((e.focus || {})[c] || META[c].desc || '')}</div>`).join('');
   const th = e.imgs.map((im, j) => `<button class="thumb${im.flag ? ' flagged' : ''}" data-ex="${i}" data-i="${j}" aria-label="${T.enlarge(j + 1, esc(e.title))}${im.flag ? ' (' + esc(im.flag) + ')' : ''}">${im.flag ? `<span class="flag">${esc(im.flag)}</span>` : ''}<img src="${im.src}" alt="${T.alt(esc(e.title), j + 1)}" loading="lazy" width="${im.w}" height="${im.h}">${im.anim ? '<span class="gif">GIF</span>' : ''}</button>`).join('');
   return `<article class="ex"><div class="ex-head"><div class="ex-title"><span class="tag${isLC(e.src) ? ' lc' : ''}" title="${esc(src.name)}">${esc(e.src)}</span>${esc(e.title)}</div>
-    ${e.sub ? `<div class="ex-sub">${esc(e.sub)}</div>` : ''}<p class="ex-note">${esc(e.note)}</p>${e.review ? `<p class="review"><b>${T.check}</b> ${esc(e.review)}</p>` : ''}
-    <div class="ex-codes" aria-label="${T.also}">${codes}</div>
+    ${e.sub ? `<div class="ex-sub">${esc(e.sub)}</div>` : ''}<p class="ex-note">${esc(e.note)}</p><div class="focus-note"><b>${T.focus}</b>${focus}</div>${e.codes.length > 1 ? `<p class="shared-note">${T.shared}</p>` : ''}${e.review ? `<p class="review"><b>${T.check}</b> ${esc(e.review)}</p>` : ''}
+    <div class="ex-codes" aria-label="${T.also}"><span>${T.other}</span>${codes}</div>
     ${e.link ? `<a class="open" href="${esc(e.link)}" target="_blank" rel="noopener">${T.open}</a>` : ''}</div>
     <div class="thumbs${e.imgs.length === 1 ? ' one' : ''}">${th}</div></article>`;
 }

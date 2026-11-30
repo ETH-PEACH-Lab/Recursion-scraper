@@ -1,6 +1,6 @@
 """Chinese strings for the atlas. Builds data_zh.json from data.json (image paths point one level up)."""
 import json, os, re
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 DIM = {
  "concepts": ("概念", "图里表达的是递归的哪个方面？"), "node": ("节点内容", "节点里放什么？"),
@@ -76,6 +76,27 @@ COD.update({
  "g-concrete": ("具体实例", "用真实的输入值。"),
  "c-link": ("连到代码", "放在代码旁边、用箭头指向代码，或沿用代码里的名字。"),
  "c-text": ("通过公式或文字", "对应的是方程或文字说明，而不是代码。"),
+})
+# Clarified coding boundaries and independent node-content dimension.
+DIM.update({"selfref": ("自指数据", "哪种数据定义包含更小的同类型数据？"),
+            "node": ("节点内容", "单个节点或步骤里写了什么信息？")})
+GRP["Data structure"] = "数据结构"
+COD.update({
+ "v-boxptr": ("盒子与指针", "数据单元通过 first/rest 或 next 指针相连。"),
+ "v-rewire": ("指针重连", "分步骤展示数据节点之间的指针如何改变。"),
+ "v-treemap": ("矩形树图", "在一个区域内递归划分子区域。"),
+ "e-trace": ("轨迹中的未展开项", "轨迹中写出递归项，但不展开其内部求值。"),
+ "nested": ("嵌套包含", "数据部分、表达式或子问题用内外包含的方式排列。"),
+ "tree": ("树（节点-连线）", "用分支连接节点；下面分别区分调用、状态和结果对象。"),
+ "v-boxbox": ("盒中盒", "用嵌套框表示数据部分或子问题的包含关系。"),
+ "v-brackets": ("括号嵌套", "用括号界定嵌套表达式、数据部分或递归处理的剩余部分。"),
+ "v-calltree": ("调用树", "节点表示函数调用，边表示子调用关系。"),
+ "v-statetree": ("状态树", "节点表示问题状态，分支表示状态转移。"),
+ "v-choicetree": ("选择树", "分支表示搜索中可选的不同决策。"),
+ "v-resulttree": ("结果树", "树本身是输出对象或生成的结构，不一定展示调用过程。"),
+ "e-done": ("“已完成”框", "明确将剩余部分表示为已经求解的整体。"),
+ "a-prune": ("剪枝 / 失败标注", "用叉号、标签或图例标明失败或被剪去的分支。"),
+ "r-none": ("不画返回", "没有展示返回流；需与图本身是否正确分别判断。"),
 })
 SRC = {"LYAH": "Learn You a Haskell（Haskell 教材）", "SICP": "计算机程序的构造和解释（SICP）", "HtDP": "程序设计方法（HtDP）",
        "DCIC": "A Data-Centric Introduction to Computing", "CLRS": "算法导论（CLRS）", "Software Construction": "MIT 软件构造（Software Construction）课程讲义",
@@ -185,14 +206,17 @@ for d in D["dims"]:
     newg = []
     for g, cs in d["groups"]:
         for c in cs:
+            c["distinction"] = c.pop("distinction_zh", c.get("distinction", ""))
             c["en"] = c["name"]; c["name"], c["desc"] = COD[c["id"]]
             for s in c["subs"]:
-                s["en"] = s["name"]; s["name"] = COD[s["id"]][0]
+                s["distinction"] = s.pop("distinction_zh", s.get("distinction", ""))
+                s["en"] = s["name"]; s["name"], s["desc"] = COD[s["id"]]
         newg.append([GRP.get(g, g) if g else g, cs])
     d["groups"] = newg
 for s in D["sources"]:
     s["name"] = SRC[s["id"]]
 for e in D["examples"]:
+    e["focus"] = e.pop("focus_zh", {})
     en = e["title"]; e["title"] = TITLE[en]
     if e["src"] == "LeetCode":
         m = re.match(r"Solution (\d+) · (\d+) votes", e["sub"])
