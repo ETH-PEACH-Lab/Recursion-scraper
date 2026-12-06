@@ -5,110 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taxonomy of Recursion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
-/* Companion page to the Recursion Diagram Atlas: same type and rules, one row per dimension, a type card opens a side sheet with code and LeetCode examples. */
-:root{--bg:#fff;--ink:#1C2128;--muted:#5A6370;--hair:#D6DAE0;--sub:#F6F7F9;--focus:#2F64B0;--scrim:rgba(20,24,30,.42);
- --display:'Source Serif 4',Georgia,'Noto Sans SC',serif;--body:'Source Sans 3','Noto Sans SC','PingFang SC',Helvetica,Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 var(--body);padding:28px max(16px,4vw) 48px;overflow-x:clip}
-.wrap{max-width:1480px;margin:0 auto}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;align-items:flex-end;border-bottom:4px solid var(--ink);padding-bottom:14px;margin-bottom:20px}
-h1{font:600 clamp(30px,3.6vw,42px)/1.1 var(--display);margin:0;text-wrap:balance}
-.lead{color:var(--muted);margin:8px 0 0;max-width:78ch}
-.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tools a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--hair)}
-.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
-.lang button{font:600 14px var(--body);border:0;background:var(--bg);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-button:focus-visible,a:focus-visible,.card:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;margin-bottom:14px}
-.lab{background:color-mix(in srgb,var(--c) 8%,#fff);border:1px solid color-mix(in srgb,var(--c) 20%,#fff);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.lab .hd{display:flex;gap:12px;align-items:flex-start}
-.num{flex:none;font:700 30px/1 var(--body);color:var(--c);background:color-mix(in srgb,var(--c) 16%,#fff);border-radius:12px;padding:10px 11px}
-.lab h2{font:600 22px/1.15 var(--display);margin:3px 0 0}
-.lab p{margin:0}
-.lab .src{font-size:13.5px;color:var(--muted)}
-.new{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:999px;padding:0 9px}
-.cards{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
-.card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t s" "d s" "e s";grid-template-rows:auto auto 1fr;gap:4px 12px;background:#fff;border:1px solid var(--hair);border-radius:14px;padding:14px 16px;transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:#9db8e8;box-shadow:0 2px 12px rgba(30,60,120,.09)}
-.card h3{grid-area:t;font:700 16.5px/1.25 var(--body);margin:0}
-.card h3 small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
-.card p{grid-area:d;margin:2px 0 0;font-size:14px;color:var(--muted)}
-.card svg{grid-area:s;width:144px;height:100px;display:block;align-self:center}
-.ex{grid-area:e;display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;align-self:end}
-.ex span{font:600 12.5px var(--mono);padding:3px 8px;border-radius:6px;background:#e8f0fe;color:#1d4ed8}
+/* Layout: the Recursion Diagram Atlas table, reused. Dimension | source | type; a type row opens a side sheet with code and LeetCode examples. */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--sub:#F3F4F6;--ink:#1C2128;--muted:#5A6370;--rule:#1C2128;--hair:#D6DAE0;--accent:#B4561F;--accent-soft:#FBE4D2;--focus:#2F64B0;--scrim:rgba(20,24,30,.42);
+ --display:'Source Serif 4',Georgia,'Noto Sans SC',serif;--body:'Source Sans 3','Noto Sans SC','PingFang SC',Helvetica,Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+ --blue:#2F64B0;--orange:#C8692F;--green:#23826A;--purple:#7E6BD0}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.4;padding:28px max(16px,env(safe-area-inset-left,0px)) 48px;overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-direction:column;gap:10px}
+.topline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+.toplinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lang{font-weight:600;font-size:14px;color:var(--focus);text-decoration:none;border:1px solid var(--hair);border-radius:999px;padding:5px 12px;background:var(--surface);cursor:pointer;font-family:var(--body)}
+.lang:hover{border-color:var(--focus)}
+.lang[aria-pressed=true]{background:var(--focus);border-color:var(--focus);color:#fff}
+.reading-guide{font-size:14px;line-height:1.6;max-width:1000px;margin:0;color:#424955}
+.tables{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.dt{width:auto;max-width:100%;border-collapse:collapse;background:var(--surface);border:1.5px solid var(--rule);border-top:4px solid var(--rule)}
+.dt thead th{text-align:left;padding:8px 14px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1.5px solid var(--rule)}
+.dt tbody{border-top:2.5px solid var(--rule)}
+.dt th.cc,.dt th.dc{vertical-align:top;text-align:left;border-right:1px solid var(--rule)}
+.dt th.cc{padding:14px;min-width:170px;max-width:230px}
+.dt th.cc .n{display:block;font:500 12px var(--mono);color:var(--muted);margin-bottom:4px}
+.dt th.cc .t{font-size:20px;font-weight:700;box-shadow:inset 0 -5px 0 var(--c)}
+.dt th.cc .q{display:block;margin-top:8px;font-size:13px;font-weight:400;color:var(--muted)}
+.dt th.dc{padding:14px;white-space:nowrap;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.dt td.kc{padding:0;border-top:1px solid var(--rule)}
+.dt tr.dstart td.kc{border-top:none}
+.row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 14px;min-height:72px;width:100%}
+.row:hover{background:var(--accent-soft)}
+.row:focus-visible,.lang:focus-visible,a:focus-visible,.x:focus-visible,.copy:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.row .txt{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:44ch}
+.row .nm{font-weight:700;font-size:16px;display:block}
+.row .nm .tag{display:inline-block;margin:2px 0 2px 5px;vertical-align:2px}
+.row .zh{font-size:13px;color:var(--muted)}
+.row .ds{font-size:13px;color:var(--muted)}
+.tag{font:600 11px/1 var(--body);padding:3px 7px;border:1px solid var(--hair);border-radius:9px;color:var(--muted);white-space:nowrap}
+.tag.lc{font-family:var(--mono);font-size:10.5px}
+.new{font:700 10px/1 var(--body);background:var(--accent);color:#fff;padding:3px 5px;border-radius:4px;letter-spacing:.02em;margin-left:6px;vertical-align:3px}
+.ic{flex:0 0 auto;border-radius:8px;padding:2px 4px;display:flex}
+.ic svg{display:block;width:132px;height:92px}
 svg text{font:500 13px var(--mono);fill:var(--ink)}
-svg .bx{fill:#eef4ff;stroke:#3b82f6;stroke-width:1.3}
-svg .hl{fill:#fff1e6;stroke:#f97316}
-svg.pk .bx{fill:#fdeef5;stroke:#db2777}
-svg.pk .hl{fill:#fff1e6;stroke:#f97316}
-svg .ln{stroke:#94a3b8;stroke-width:1.2;fill:none}
-svg .lc2{stroke:#c2255c;stroke-width:1.6;fill:none}
-svg .lc2.rt{stroke:#f97316}
+svg .bx{fill:#EAF1FA;stroke:var(--blue);stroke-width:1.3}
+svg .hl{fill:var(--accent-soft);stroke:var(--orange)}
+svg.pk .bx{fill:#EEEAFB;stroke:var(--purple)}
+svg.pk .hl{fill:var(--accent-soft);stroke:var(--orange)}
+svg .ln{stroke:#8A929E;stroke-width:1.2;fill:none}
+svg .lc2{stroke:var(--purple);stroke-width:1.6;fill:none}
+svg .lc2.rt{stroke:var(--orange)}
 svg .dash{stroke-dasharray:4 3}
-svg .t2{fill:#c2255c;font-weight:600;font-family:var(--body)}
-svg .t2.ok{fill:#16a34a}
-svg .t2.no{fill:#dc2626}
-.bottom{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-top:22px;align-items:start}
-.panel{border:1px solid var(--hair);border-radius:16px;padding:16px;background:var(--sub)}
-.bottom h2{font:600 21px var(--display);margin:0 0 12px}
-.pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
-.pats .card{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "d" "e"}
-.cls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;font-size:14.5px;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:14px}
-.cls i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
-.cls b{color:#1d4ed8}
-.foot{font-size:14px;color:var(--muted);margin-top:20px;max-width:95ch}
-.scrim{position:fixed;inset:0;background:var(--scrim);z-index:9}
-.sheet{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--bg);z-index:10;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.12);animation:slide .18s ease-out}
-@keyframes slide{from{transform:translateX(30px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
-.sh-head{padding:18px 22px 14px;border-bottom:4px solid var(--ink);border-top:6px solid var(--c)}
+svg .t2{fill:var(--orange);font-weight:600;font-family:var(--body)}
+svg .t2.ok{fill:var(--green)}
+svg .t2.no{fill:#B42318}
+.dt.kv td{padding:9px 14px;border-top:1px solid var(--hair);font-size:14.5px}
+.dt.kv td:first-child{color:var(--muted);white-space:nowrap;border-right:1px solid var(--rule)}
+.dt.kv td b{font-weight:700}
+.dt.kv i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:8px}
+.foot{font-size:13.5px;color:var(--muted);max-width:1000px;margin:0}
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:20}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--surface);z-index:21;display:flex;flex-direction:column;border-left:1.5px solid var(--rule);box-shadow:-12px 0 40px rgba(0,0,0,.18)}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}}
+.sh-head{padding:18px 22px 14px;border-bottom:4px solid var(--rule);display:flex;flex-direction:column;gap:8px}
 .sh-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.sh-head .dim{font:500 13px var(--mono);color:var(--c)}
-.sh-head h3{font:600 28px/1.15 var(--display);margin:4px 0 0}
-.sh-head h3 small{display:block;font:400 15px var(--body);color:var(--muted);margin-top:4px}
-.x{font:600 22px var(--body);width:44px;height:44px;border:1.5px solid var(--ink);background:var(--bg);border-radius:999px;cursor:pointer;flex:none}
-.sh-body{overflow:auto;padding:16px 22px 32px;display:flex;flex-direction:column;gap:16px}
-.sh-body h4{font:700 13px var(--body);color:var(--muted);margin:0 0 4px;text-transform:none}
-.sh-body p{margin:0}
-.sh-body svg{width:255px;height:177px;display:block}
-.dg{display:flex;justify-content:center;background:var(--sub);padding:10px}
-pre{margin:0;background:#1C2128;color:#E8ECF1;padding:14px;overflow-x:auto;font:13px/1.55 var(--mono);border-radius:4px}
+.sh-head .dim{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.sh-head h3{font-family:var(--display);font-size:28px;margin:2px 0 0;line-height:1.15;text-wrap:balance}
+.sh-head h3 small{font-family:var(--body);font-size:15px;font-weight:400;color:var(--muted);margin-left:8px}
+.x{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hair);font-size:20px;flex:0 0 auto}
+.x:hover{background:var(--sub)}
+.sh-body{overflow:auto;padding:16px 22px 28px;display:flex;flex-direction:column;gap:18px;min-height:0}
+.sh-body h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 0 6px}
+.sh-body p{margin:0;font-size:15px;line-height:1.55}
+.dg{display:flex;justify-content:center;border:1px solid var(--hair);border-radius:10px;background:#F7F8FA;padding:10px}
+.dg svg{width:255px;height:177px;display:block}
+pre{margin:0;background:#F7F8FA;border:1px solid var(--hair);color:var(--ink);padding:12px 14px;overflow-x:auto;font:12.5px/1.6 var(--mono);border-radius:10px}
 .codehd{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.copy{font:600 13px var(--body);border:1px solid var(--hair);background:var(--bg);padding:4px 10px;min-height:32px;cursor:pointer;border-radius:4px}
-.lcl{display:flex;flex-direction:column;gap:0;border-top:1.5px solid var(--ink)}
-.lci{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--hair)}
-.lci .no{font:500 14px var(--mono);color:var(--c)}
-.lci a{font-weight:700;color:var(--ink)}
-.lci p{grid-column:2;color:var(--muted);font-size:14.5px}
-@media(max-width:1260px){.cards.n3 .card{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "d" "s" "e";grid-template-rows:auto}.cards.n3 .card svg{justify-self:center;margin-top:6px}}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.card{grid-template-columns:minmax(0,1fr) auto}}
-@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr)}.bottom{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.card,.cards.n3 .card{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "d" "s" "e"}.card svg{justify-self:center}}
+.copy{font:600 12px var(--body);border:1px solid var(--hair);background:var(--surface);padding:4px 10px;cursor:pointer;border-radius:999px;color:var(--focus)}
+.lcl{display:flex;flex-direction:column;gap:8px}
+.lci{border:1px solid var(--hair);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.lci .tl{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-weight:700;font-size:16px}
+.lci .no{font:500 12.5px var(--mono);color:var(--muted)}
+.lci p{font-size:14px}
+.lci a{font-size:13px;color:var(--focus);font-weight:600;text-decoration:none;align-self:flex-start}
+.lci a:hover{text-decoration:underline}
+@media (max-width:720px){.tables{align-items:stretch}.dt,.dt tbody,.dt tr,.dt th,.dt td{display:block;width:auto}.dt thead{display:none}.dt th.cc,.dt th.dc{border-right:none;width:auto;max-width:none}.dt th.cc{border-bottom:1px solid var(--rule)}.dt th.dc{background:var(--sub);padding:6px 14px;border-bottom:1px solid var(--rule)}.dt td.kc{border-top:none;border-bottom:1px solid var(--rule)}.dt tbody tr:last-child td.kc{border-bottom:none}.ic svg{width:104px;height:72px}.dt.kv tr{display:grid;grid-template-columns:auto minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div><h1 id="t-title"></h1><p class="lead" id="t-lead"></p></div>
-<div class="tools"><a href="../" id="t-back"></a><div class="lang" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="zh">中文</button></div></div>
+<div class="topline"><h1 id="t-title"></h1><div class="toplinks"><a class="lang" href="../" id="t-back"></a><button class="lang" data-l="en">English</button><button class="lang" data-l="zh">中文</button></div></div>
 </header>
-<main id="rows"></main>
-<div class="bottom">
-<section class="panel"><h2 id="t-pats"></h2><div class="pats" id="pats"></div></section>
-<section class="panel"><h2 id="t-exs"></h2><div id="exs"></div></section>
-</div>
+<p class="reading-guide" id="t-lead"></p>
+<div class="tables" id="tables"></div>
 <p class="foot" id="t-foot"></p>
 </div>
 <div id="layer"></div>
 <script>
 {
-const C=['#2563eb','#059669','#ea580c','#7c3aed','#db2777','#0891b2','#ca8a04'];
+const C=['#C8692F','#23826A','#2F64B0','#7E6BD0','#B4561F','#23826A','#2F64B0'];
 const UI={
  title:{en:'Taxonomy of Recursion',zh:'递归分类'},
- lead:{en:'A multidimensional classification: every recursive function takes one value on each dimension. 01–05 come from LYAH, OCaml, SICP, HtDP, DCIC and CLRS; 06–07 were added after checking 34 LeetCode problems. Click any card for code and examples.',zh:'多维分类：一个递归函数在每个维度上各取一个值。01–05 来自 LYAH、OCaml、SICP、HtDP、DCIC、CLRS 六本教材，06–07 是对照 34 道 LeetCode 题后补充的。点击卡片可以查看代码和例子。'},
+ lead:{en:'A multidimensional classification: every recursive function takes one value on each dimension. 01–05 come from LYAH, OCaml, SICP, HtDP, DCIC and CLRS; 06–07 were added after checking 34 LeetCode problems. Click a type to see its code and LeetCode examples.',zh:'多维分类：一个递归函数在每个维度上各取一个值。01–05 来自 LYAH、OCaml、SICP、HtDP、DCIC、CLRS 六本教材，06–07 是对照 34 道 LeetCode 题后补充的。点击任意类型可以查看代码和 LeetCode 例子。'},
  back:{en:'← Diagram Atlas',zh:'← 递归图谱'},
  pats:{en:'Additional recursive patterns',zh:'补充模式'},
  exs:{en:'Example: one problem on all seven dimensions',zh:'示例：一道题在七个维度上的分类'},
@@ -388,23 +388,29 @@ nats = 0 : map (+1) nats
 take 5 nats   -- [0,1,2,3,4]`,ex:[]}
 ];
 const K=[{t:{en:'LeetCode 124 · Binary Tree Maximum Path Sum',zh:'LeetCode 124 · 二叉树最大路径和'},v:[['Structural','结构递归'],['Binary','二叉'],['Non-tail','非尾递归'],['Direct','直接递归'],['None','无'],['Bottom-up','返回时计算'],['Return + global max','返回值 + 写全局 max']]}];
-const all={};R.forEach((r,i)=>r.cards.forEach(c=>{all[c.id]={...c,c:C[i],row:r}}));P.forEach(p=>{all[p.id]={...p,c:'#64748b',row:{n:'+',t:UI.pats}}});
-let L='en';const qp=new URLSearchParams(location.search).get('lang');try{L=(qp=='zh'||qp=='en')?qp:localStorage.getItem('rt-lang')||(navigator.language||'').startsWith('zh')&&'zh'||'en'}catch(e){}
+const UI2={c1:{en:'Dimension',zh:'维度'},c2:{en:'Source',zh:'来源'},c3:{en:'Type',zh:'类型'},
+ pc:{en:'Additional patterns',zh:'补充模式'},pq:{en:'Recurring shapes that cut across the dimensions above.',zh:'跨越上面几个维度、反复出现的写法。'},ps:'LYAH · LeetCode',
+ ex1:{en:'Example',zh:'示例'},ev:{en:'Value',zh:'取值'}};
+Object.assign(UI,UI2);
+const all={};R.forEach((r,i)=>r.cards.forEach(c=>{all[c.id]={...c,c:C[i],row:r}}));P.forEach(p=>{all[p.id]={...p,c:'#5A6370',row:{n:'+',t:UI.pc}}});
+let L='en';const qp=new URLSearchParams(location.search).get('lang');try{L=(qp=='zh'||qp=='en')?qp:localStorage.getItem('rt-lang')||((navigator.language||'').startsWith('zh')?'zh':'en')}catch(e){}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const tx=o=>typeof o=='string'?o:o[L];
 const sub=o=>L=='zh'?o.en:o.zh;
-const chips=ex=>ex.map(e=>`<span>${e.n=='16.18'?'LC 16.18':'LC '+e.n}</span>`).join('');
-const card=(c,g)=>`<button class="card" data-id="${c.id}" aria-haspopup="dialog"><h3>${tx(c.t)}<small>${sub(c.t)}</small></h3><p>${tx(c.d)}</p>${g?g[c.id]||'':''}${c.ex.length?`<div class="ex">${chips(c.ex)}</div>`:''}</button>`;
+const rowBtn=(c,g)=>`<button class="row" data-id="${c.id}" aria-haspopup="dialog"><span class="txt"><span class="nm">${esc(tx(c.t))}${c.ex.map(e=>`<span class="tag lc">LC ${e.n}</span>`).join('')}</span><span class="zh">${esc(sub(c.t))}</span><span class="ds">${esc(tx(c.d))}</span></span>${g&&g[c.id]?`<span class="ic">${g[c.id]}</span>`:''}</button>`;
+const group=(c,n,t,q,src,isNew,rows)=>`<tbody style="--c:${c}">${rows.map((r,j)=>`<tr${j==0?' class="dstart"':''}>${j==0?`<th class="cc" rowspan="${rows.length}" scope="rowgroup">${n?`<span class="n">${n}</span>`:''}<span class="t">${esc(t)}</span>${isNew?`<span class="new">${UI.newdim[L]}</span>`:''}<span class="q">${esc(q)}</span></th><th class="dc" rowspan="${rows.length}">${esc(src)}</th>`:''}<td class="kc">${r}</td></tr>`).join('')}</tbody>`;
+const thead=`<thead><tr><th>${UI.c1[L]}</th><th>${UI.c2[L]}</th><th>${UI.c3[L]}</th></tr></thead>`;
 const render=()=>{
  document.documentElement.lang=L=='zh'?'zh-CN':'en';document.title=UI.title.en+(L=='zh'?' · 递归分类':'');
- ['title','lead','back','pats','exs','foot'].forEach(k=>$('#t-'+k).textContent=UI[k][L]);$('#t-back').href=L=='zh'?'../zh/':'../';
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));
+ ['title','lead','back','foot'].forEach(k=>$('#t-'+k).textContent=UI[k][L]);$('#t-back').href=L=='zh'?'../zh/':'../';
+ document.querySelectorAll('button.lang').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));
  const g=G(L);
- $('#rows').innerHTML=R.map((r,i)=>`<section class="row" style="--c:${C[i]}"><div class="lab"><div class="hd"><span class="num">${r.n}</span><h2>${tx(r.t)}</h2></div><p>${tx(r.q)}</p><span class="src">${tx(r.s)}</span>${r.isNew?`<span class="new">${UI.newdim[L]}</span>`:''}</div><div class="cards n${r.cards.length}" style="--n:${r.cards.length}">${r.cards.map(c=>card(c,g)).join('')}</div></section>`).join('');
- $('#pats').innerHTML=P.map(p=>card(p)).join('');
- const dn=R.map(r=>tx(r.t));
- $('#exs').innerHTML=K.map(k=>`<h3 style="font:700 16px var(--body);margin:0 0 8px">${tx(k.t)}</h3><div class="cls">${k.v.map((v,i)=>`<span style="--c:${C[i]}"><i></i>${dn[i]}</span><b style="--c:${C[i]}">${L=='zh'?v[1]:v[0]}</b>`).join('')}</div>`).join('');
+ const tb=list=>`<table class="dt">${thead}${list.map(i=>{const r=R[i];return group(C[i],r.n,tx(r.t),tx(r.q),tx(r.s),r.isNew,r.cards.map(c=>rowBtn(c,g)))}).join('')}</table>`;
+ const pats=`<table class="dt">${thead}${group('#5A6370','',UI.pc[L],UI.pq[L],UI.ps,0,P.map(p=>rowBtn(p)))}</table>`;
+ const dn=R.map(r=>tx(r.t));const k=K[0];
+ const ex=`<table class="dt kv"><thead><tr><th>${UI.ex1[L]} · ${esc(tx(k.t))}</th><th>${UI.ev[L]}</th></tr></thead><tbody>${k.v.map((v,i)=>`<tr style="--c:${C[i]}"><td><i></i>${esc(dn[i])}</td><td><b>${esc(L=='zh'?v[1]:v[0])}</b></td></tr>`).join('')}</tbody></table>`;
+ $('#tables').innerHTML=tb([0,1,2,3,4])+tb([5,6])+pats+ex;
  const open=location.hash.slice(1);if(all[open])sheet(open,true);else $('#layer').innerHTML='';
 };
 let last=null;
@@ -416,15 +422,15 @@ const sheet=(id,keep)=>{const c=all[id];if(!c)return;if(!keep)last=document.acti
  <div class="sh-body"><p>${esc(tx(c.d))}</p>${big?`<div class="dg">${big}</div>`:''}
  <div><h4>${UI.how[L]}</h4><p>${esc(tx(c.h))}</p></div>
  <div><div class="codehd"><h4>${UI.code[L]}</h4><button class="copy" id="cp">${UI.copy[L]}</button></div><pre><code>${esc(c.code)}</code></pre></div>
- ${c.ex.length?`<div><h4>${UI.lcs[L]}</h4><div class="lcl">${c.ex.map(e=>{const m=LC[e.n];return `<div class="lci"><span class="no">${e.n}</span><a href="${link(e.n)}" target="_blank" rel="noopener">${m?esc(L=='zh'?m[2]:m[1]):e.n}</a><p>${esc(e[L])}</p></div>`}).join('')}</div></div>`:''}
+ ${c.ex.length?`<div><h4>${UI.lcs[L]}</h4><div class="lcl">${c.ex.map(e=>{const m=LC[e.n];return `<div class="lci"><div class="tl"><span class="no">LC ${e.n}</span>${m?esc(L=='zh'?m[2]:m[1]):e.n}</div><p>${esc(e[L])}</p><a href="${link(e.n)}" target="_blank" rel="noopener">${L=='zh'?'在 LeetCode 打开 →':'Open on LeetCode →'}</a></div>`}).join('')}</div></div>`:''}
  </div></div>`;
  if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
  $('.sheet .x').focus();
  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(c.code);$('#cp').textContent=UI.copied[L]}catch(e){}};
 };
 const close=()=>{$('#layer').innerHTML='';history.replaceState(null,'',location.pathname+location.search);if(last&&document.contains(last))last.focus()};
-document.addEventListener('click',e=>{const b=e.target.closest('.card');if(b){sheet(b.dataset.id);return}if(e.target.closest('[data-close]'))close();
- const lb=e.target.closest('.lang button');if(lb){L=lb.dataset.l;try{localStorage.setItem('rt-lang',L)}catch(e){}render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('.row');if(b){sheet(b.dataset.id);return}if(e.target.closest('[data-close]'))close();
+ const lb=e.target.closest('button.lang');if(lb){L=lb.dataset.l;try{localStorage.setItem('rt-lang',L)}catch(e){}history.replaceState(null,'','?lang='+L+location.hash);render()}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('.sheet'))close()});
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(all[id])sheet(id,true);else if($('.sheet'))$('#layer').innerHTML=''});
 render();
