@@ -20,9 +20,9 @@ T_ZH = """{
  enlarge:(j, t) => `放大 ${t} 的第 ${j} 张图`, alt:(t, j) => `${t}，第 ${j} 张图`, imgOf:(i, n) => `第 ${i} / ${n} 张`
 }"""
 PAGES = [
- dict(out="index.html", data="data.json", T=T_EN, title="Recursion Diagram Atlas", langhref="zh/index.html", langcode="zh", langlabel="中文",
+ dict(out="index.html", data="data.json", T=T_EN, title="Recursion Diagram Atlas", langhref="zh/index.html", langcode="zh", langlabel="中文", taxhref="taxonomy/?lang=en", taxlabel="Taxonomy of Recursion →",
       filter="Filter by source", lang="en"),
- dict(out="zh/index.html", data="data_zh.json", T=T_ZH, title="递归图示图谱", langhref="../", langcode="en", langlabel="English", showlang=True,
+ dict(out="zh/index.html", data="data_zh.json", T=T_ZH, title="递归图示图谱", langhref="../", langcode="en", langlabel="English", showlang=True, taxhref="../taxonomy/?lang=zh", taxlabel="递归分类 →",
       filter="按来源筛选", lang="zh-CN"),
 ]
 t = open(os.path.join(HERE, "tools", "template.html")).read()
@@ -30,7 +30,7 @@ defs = open(os.path.join(HERE, "tools", "defs.svg")).read()
 for p in PAGES:
     d = open(os.path.join(HERE, p["data"])).read().replace("</", "<\\/")
     html = (t.replace("__DATA__", d).replace("__T__", p["T"]).replace("__DEFS__", defs).replace("__TITLE__", p["title"])
-             .replace("__LANGHREF__", p["langhref"]).replace("__LANGCODE__", p["langcode"]).replace("__LANGLABEL__", p["langlabel"])
+             .replace("__LANGHREF__", p["langhref"]).replace("__LANGCODE__", p["langcode"]).replace("__LANGLABEL__", p["langlabel"]).replace("__TAXHREF__", p["taxhref"]).replace("__TAXLABEL__", p["taxlabel"])
              .replace("__FILTERLABEL__", p["filter"]))
     if not p.get("showlang"):
         html = html.replace('<a class="lang" href="%s" hreflang="%s">%s</a>' % (p["langhref"], p["langcode"], p["langlabel"]), '<a class="lang" hidden></a>')

@@ -386,7 +386,7 @@ take 5 nats   -- [0,1,2,3,4]`,ex:[]}
 const K=[{t:{en:'LeetCode 124 · Maximum path sum',zh:'LeetCode 124 · 二叉树最大路径和'},v:[['Structural','结构递归'],['Binary','二叉'],['Non-tail','非尾递归'],['Direct','直接递归'],['None','无'],['Bottom-up','返回时计算'],['Return + global max','返回值 + 写全局 max']]},
  {t:{en:'LeetCode 77 · Combinations',zh:'LeetCode 77 · 组合'},v:[['Generative','生成递归'],['Multiple','多分支'],['Non-tail','非尾递归'],['Direct','直接递归'],['Backtracking','回溯'],['Top-down','下行时计算'],['Side effect','写入结果列表']]}];
 const all={};R.forEach((r,i)=>r.cards.forEach(c=>{all[c.id]={...c,c:C[i],row:r}}));P.forEach(p=>{all[p.id]={...p,c:'#64748b',row:{n:'+',t:UI.pats}}});
-let L='en';try{L=localStorage.getItem('rt-lang')||(navigator.language||'').startsWith('zh')&&'zh'||'en'}catch(e){}
+let L='en';const qp=new URLSearchParams(location.search).get('lang');try{L=(qp=='zh'||qp=='en')?qp:localStorage.getItem('rt-lang')||(navigator.language||'').startsWith('zh')&&'zh'||'en'}catch(e){}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const tx=o=>typeof o=='string'?o:o[L];
@@ -395,7 +395,7 @@ const chips=ex=>ex.map(e=>`<span>${e.n=='16.18'?'LC 16.18':'LC '+e.n}</span>`).j
 const card=(c,g)=>`<button class="card" data-id="${c.id}" aria-haspopup="dialog"><h3>${tx(c.t)}<small>${sub(c.t)}</small></h3><p>${tx(c.d)}</p>${g?g[c.id]||'':''}<div class="ex">${chips(c.ex)}<span class="more">${UI.more[L]}</span></div></button>`;
 const render=()=>{
  document.documentElement.lang=L=='zh'?'zh-CN':'en';document.title=UI.title.en+(L=='zh'?' · 递归分类':'');
- ['title','lead','back','pats','exs','foot'].forEach(k=>$('#t-'+k).textContent=UI[k][L]);
+ ['title','lead','back','pats','exs','foot'].forEach(k=>$('#t-'+k).textContent=UI[k][L]);$('#t-back').href=L=='zh'?'../zh/':'../';
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));
  const g=G(L);
  $('#rows').innerHTML=R.map((r,i)=>`<section class="row" style="--c:${C[i]}"><div class="lab"><span class="num">${r.n}</span><h2>${tx(r.t)}</h2><p>${tx(r.q)}</p><span class="src">${tx(r.s)}</span>${r.isNew?`<span class="new">${UI.newdim[L]}</span>`:''}</div><div class="cards" style="--n:${r.cards.length}">${r.cards.map(c=>card(c,g)).join('')}</div></section>`).join('');
