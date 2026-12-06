@@ -170,7 +170,7 @@ const G=L=>({
 });
 const E=(n,en,zh)=>({n,en,zh});
 const R=[
- {n:'01',t:{en:'Subproblem formation',zh:'子问题从哪来'},q:{en:'Is each subproblem taken directly from the structure of the input?',zh:'子问题是直接从输入数据的结构里拿出来的吗？'},s:'HtDP · DCIC',cards:[
+ {n:'01',t:{en:'Subproblem formation',zh:'子问题构造'},q:{en:'Is each subproblem taken directly from the structure of the input?',zh:'子问题是直接从输入数据的结构里拿出来的吗？'},s:'HtDP · DCIC',cards:[
   {id:'structural',t:{en:'Structural recursion',zh:'结构递归'},d:{en:'Follows the recursive shape of the input data: a list splits into first and rest, a tree into its subtrees.',zh:'顺着输入数据自身的递归结构拆：list 拆成 first 和 rest，tree 拆成子树。'},
    h:{en:'Write the data definition. If every recursive call takes a piece that the definition names (rest, left, right), it is structural. HtDP: the template follows from the data definition.',zh:'先写出数据定义。如果每次递归调用拿的都是数据定义里有名字的部分（rest、left、right），就是结构递归。HtDP 的说法是：数据定义直接给出代码模板。'},
    code:`def reverse(head):
@@ -200,7 +200,7 @@ const R=[
         return 1
     half = pow(x, n // 2)        # a new, generated subproblem
     return half * half * (x if n % 2 else 1)`,ex:[E('50','Halves the exponent: n // 2 is not part of any data definition.','每次把指数减半：n // 2 不是任何数据定义里的组成部分。'),E('894','Tries every split of n-1 nodes between the subtrees; the split is generated, not read from data.','把 n-1 个节点按每种分法分给左右子树，分法是算出来的，不是从数据里读出来的。')]}]},
- {n:'02',t:{en:'Recursive branching',zh:'调用分支'},q:{en:'How many recursive calls does one call make?',zh:'每次调用会产生几个递归子调用？'},s:'SICP',cards:[
+ {n:'02',t:{en:'Recursive branching',zh:'递归分支'},q:{en:'How many recursive calls does one call make?',zh:'每次调用会产生几个递归子调用？'},s:'SICP',cards:[
   {id:'linear',t:{en:'Linear recursion',zh:'线性递归'},d:{en:'At most one recursive call.',zh:'最多一个递归子调用。'},
    h:{en:'Count the calls on each path through the body. One means the calls form a chain. Linear says nothing about cost: binary search is linear and O(log n).',zh:'数一数函数体每条执行路径上有几次调用，一次就说明调用会连成一条链。线性和复杂度无关：二分查找是线性递归，复杂度却是 O(log n)。'},
    code:`def kth_grammar(n, k):
@@ -228,7 +228,7 @@ const R=[
         combine(n, k, x + 1, path, out)
         path.pop()
     return out`,ex:[E('140','One branch per dictionary word that matches the prefix.','能匹配前缀的每个单词各开一支。'),E('247','Wraps every answer for n-2 in each strobogrammatic pair.','把 n-2 的每个答案用每一对中心对称数字包起来。')]}]},
- {n:'03',t:{en:'Tail position',zh:'调用位置'},q:{en:'Is there work left after the recursive call returns?',zh:'子调用返回后，还有没有剩下的计算？'},s:'SICP · OCaml',cards:[
+ {n:'03',t:{en:'Tail position',zh:'尾位置'},q:{en:'Is there work left after the recursive call returns?',zh:'子调用返回后，还有没有剩下的计算？'},s:'SICP · OCaml',cards:[
   {id:'tail',t:{en:'Tail recursion',zh:'尾递归'},d:{en:'The call is the last step; an accumulator carries the result so far.',zh:'递归调用是最后一步，累加器带着目前为止的结果往下传。'},
    h:{en:'Check whether anything wraps the call: "return f(...)" with nothing around it. SICP calls the resulting process iterative. OCaml and Scheme reuse the frame; Python does not.',zh:'看调用外面有没有包着别的运算：只是 "return f(...)"，就是尾递归。SICP 把它产生的过程叫 iterative process。OCaml、Scheme 会复用栈帧，Python 不会。'},
    code:`def kth_bit(n, k, flip=False):
@@ -250,7 +250,7 @@ const R=[
         return a
     b.next = merge(a, b.next)
     return b`,ex:[E('21','Links the node after the call returns.','调用返回后才把节点接上。')]}]},
- {n:'04',t:{en:'Call relationship',zh:'函数关系'},q:{en:'Does the function call itself, or come back through another function?',zh:'函数是直接调用自己，还是经过别的函数绕回来？'},s:'OCaml · HtDP',cards:[
+ {n:'04',t:{en:'Call relationship',zh:'调用关系'},q:{en:'Does the function call itself, or come back through another function?',zh:'函数是直接调用自己，还是经过别的函数绕回来？'},s:'OCaml · HtDP',cards:[
   {id:'direct',t:{en:'Direct recursion',zh:'直接递归'},d:{en:'A function calls itself.',zh:'函数直接调用自身。'},
    h:{en:'The function name appears in its own body.',zh:'函数名出现在它自己的函数体里。'},
    code:`def fact(n):
@@ -270,7 +270,7 @@ def term(t):                 # term := number | '(' expr ')'
         v = expr(t); t.pop(0)    # back to expr: mutual recursion
         return v
     return int(tok)`,ex:[E('224','expr and term call each other through parentheses.','expr 和 term 借助括号互相调用。'),E('772','Adds a factor level for * and /.','为 * 和 / 再加一层 factor。')]}]},
- {n:'05',t:{en:'Problem-solving strategy',zh:'求解策略（可叠加）'},q:{en:'How are the subproblems organised and solved? Not exclusive.',zh:'子问题按什么策略组织和求解？可以同时有好几个。'},s:'CLRS · HtDP',cards:[
+ {n:'05',t:{en:'Problem-solving strategy',zh:'解题策略'},q:{en:'How are the subproblems organised and solved? Not exclusive.',zh:'子问题按什么策略组织和求解？可以同时有好几个。'},s:'CLRS · HtDP',cards:[
   {id:'dc',t:{en:'Divide-and-conquer',zh:'分治'},d:{en:'Divide, solve the parts recursively, combine the results.',zh:'分解问题，递归求解各部分，再组合结果。'},
    h:{en:'Three visible steps: split, recurse on each part, combine. CLRS Chapter 4 analyses these with recurrences.',zh:'能看出三步：切分，对每部分递归，合并。CLRS 第 4 章用递推式分析这类算法。'},
    code:`def longest(s, k):
@@ -299,7 +299,7 @@ def climb(n):
     if n <= 1:
         return 1
     return climb(n - 1) + climb(n - 2)`,ex:[E('70','climb(n-1) + climb(n-2) with a cache.','带缓存的 climb(n-1) + climb(n-2)。'),E('300','Best length ending at each index, cached.','缓存以每个下标结尾的最长长度。')]}]},
- {n:'06',t:{en:'Work timing',zh:'计算发生的时机'},q:{en:'Does the real work happen before the calls, between them, or after they return?',zh:'真正的计算发生在调用之前、两次调用之间，还是返回之后？'},s:{en:'Added from LeetCode',zh:'从 LeetCode 补充'},isNew:1,cards:[
+ {n:'06',t:{en:'Work timing',zh:'工作时机'},q:{en:'Does the real work happen before the calls, between them, or after they return?',zh:'真正的计算发生在调用之前、两次调用之间，还是返回之后？'},s:{en:'Added from LeetCode',zh:'从 LeetCode 补充'},isNew:1,cards:[
   {id:'topdown',t:{en:'Top-down / pre-order',zh:'下行时计算'},d:{en:'Work happens before the calls; information such as depth or path goes down as parameters.',zh:'进入子调用前先处理，深度、路径这类信息作为参数往下传。'},
    h:{en:'The useful lines come before the recursive calls and results are not combined on the way back.',zh:'有用的代码写在递归调用之前，返回时不需要再组合结果。'},
    code:`def connect(node):
@@ -326,7 +326,7 @@ def climb(n):
     l = height(node.left)         # go down first
     r = height(node.right)
     return 1 + max(l, r)          # work on the way back`,ex:[E('234','Compares node values while the stack unwinds, after the call reaches the end.','递归先走到链表末尾，再在调用栈回收时比较节点值。')]}]},
- {n:'07',t:{en:'Result passing',zh:'结果怎样传回'},q:{en:'Does the answer come back as a return value, or is it written to outside state?',zh:'子问题的答案是通过返回值传回来，还是写进外部变量？'},s:{en:'Added from LeetCode',zh:'从 LeetCode 补充'},isNew:1,cards:[
+ {n:'07',t:{en:'Result passing',zh:'结果传递'},q:{en:'Does the answer come back as a return value, or is it written to outside state?',zh:'子问题的答案是通过返回值传回来，还是写进外部变量？'},s:{en:'Added from LeetCode',zh:'从 LeetCode 补充'},isNew:1,cards:[
   {id:'retval',t:{en:'Return-value composition',zh:'返回值组合'},d:{en:'Functional style: sub-results come back as return values and are combined. What HtDP and SICP teach.',zh:'函数式写法：子结果作为返回值传回来再组合。HtDP、SICP 讲的就是这一种。'},
    h:{en:'No variable outside the function changes; the answer is the return value of the top call.',zh:'函数外面没有变量被修改，答案就是最顶层调用的返回值。'},
    code:`OPS = {'+': int.__add__, '-': int.__sub__, '*': int.__mul__}
