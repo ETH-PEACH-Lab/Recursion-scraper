@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxonomy of Recursion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Companion page to the Recursion Diagram Atlas: same type and rules, one row per dimension, a type card opens a side sheet with code and LeetCode examples. */
+:root{--bg:#fff;--ink:#1C2128;--muted:#5A6370;--hair:#D6DAE0;--sub:#F6F7F9;--focus:#2F64B0;--scrim:rgba(20,24,30,.42);
+ --display:'Source Serif 4',Georgia,'Noto Sans SC',serif;--body:'Source Sans 3','Noto Sans SC','PingFang SC',Helvetica,Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 var(--body);padding:28px max(16px,4vw) 48px;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;align-items:flex-end;border-bottom:4px solid var(--ink);padding-bottom:14px;margin-bottom:20px}
+h1{font:600 clamp(30px,3.6vw,42px)/1.1 var(--display);margin:0;text-wrap:balance}
+.lead{color:var(--muted);margin:8px 0 0;max-width:78ch}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--hair)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:600 14px var(--body);border:0;background:var(--bg);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,.card:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.row{display:grid;grid-template-columns:250px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1.5px solid var(--ink)}
+.lab{padding:6px 8px 6px 0;display:flex;flex-direction:column;gap:6px;border-left:5px solid var(--c);padding-left:12px}
+.num{font:500 13px var(--mono);color:var(--c)}
+.lab h2{font:600 22px/1.15 var(--display);margin:0}
+.lab p{margin:0}
+.lab .src{font-size:13.5px;color:var(--muted)}
+.new{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:999px;padding:0 9px}
+.cards{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;background:var(--bg);border:1px solid var(--hair);border-top:3px solid var(--c);padding:12px 14px;transition:background .15s}
+.card:hover{background:color-mix(in srgb,var(--c) 6%,#fff)}
+.card h3{font:700 16.5px/1.25 var(--body);margin:0}
+.card h3 small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.card p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.card svg{width:170px;height:118px;display:block;margin:8px auto 2px}
+.ex{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px;align-items:center}
+.ex span{font:500 12.5px var(--mono);padding:2px 7px;border-radius:4px;background:color-mix(in srgb,var(--c) 12%,#fff);color:color-mix(in srgb,var(--c) 75%,#000)}
+.ex .more{font:600 13px var(--body);background:none;color:var(--c);margin-left:auto}
+svg text{font:500 13px var(--mono);fill:var(--ink)}
+svg .bx{fill:color-mix(in srgb,var(--c) 10%,#fff);stroke:var(--c);stroke-width:1.3}
+svg .hl{fill:color-mix(in srgb,var(--c) 32%,#fff)}
+svg .ln{stroke:var(--muted);stroke-width:1.2;fill:none}
+svg .lc2{stroke:var(--c);stroke-width:1.6;fill:none}
+svg .dash{stroke-dasharray:4 3}
+svg .t2{fill:var(--c);font-weight:600;font-family:var(--body)}
+.bottom{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:22px}
+.bottom h2{font:600 22px var(--display);margin:0 0 10px;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.pats .card{--c:#64748b}
+.cls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14.5px;margin-bottom:18px}
+.cls i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+.cls b{color:color-mix(in srgb,var(--c) 80%,#000)}
+.foot{font-size:14px;color:var(--muted);margin-top:20px;max-width:95ch}
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:9}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--bg);z-index:10;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.12);animation:slide .18s ease-out}
+@keyframes slide{from{transform:translateX(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sh-head{padding:18px 22px 14px;border-bottom:4px solid var(--ink);border-top:6px solid var(--c)}
+.sh-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sh-head .dim{font:500 13px var(--mono);color:var(--c)}
+.sh-head h3{font:600 28px/1.15 var(--display);margin:4px 0 0}
+.sh-head h3 small{display:block;font:400 15px var(--body);color:var(--muted);margin-top:4px}
+.x{font:600 22px var(--body);width:44px;height:44px;border:1.5px solid var(--ink);background:var(--bg);border-radius:999px;cursor:pointer;flex:none}
+.sh-body{overflow:auto;padding:16px 22px 32px;display:flex;flex-direction:column;gap:16px}
+.sh-body h4{font:700 13px var(--body);color:var(--muted);margin:0 0 4px;text-transform:none}
+.sh-body p{margin:0}
+.sh-body svg{width:255px;height:177px;display:block}
+.dg{display:flex;justify-content:center;background:var(--sub);padding:10px}
+pre{margin:0;background:#1C2128;color:#E8ECF1;padding:14px;overflow-x:auto;font:13px/1.55 var(--mono);border-radius:4px}
+.codehd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.copy{font:600 13px var(--body);border:1px solid var(--hair);background:var(--bg);padding:4px 10px;min-height:32px;cursor:pointer;border-radius:4px}
+.lcl{display:flex;flex-direction:column;gap:0;border-top:1.5px solid var(--ink)}
+.lci{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.lci .no{font:500 14px var(--mono);color:var(--c)}
+.lci a{font-weight:700;color:var(--ink)}
+.lci p{grid-column:2;color:var(--muted);font-size:14.5px}
+@media(max-width:1060px){.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr)}.bottom{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1 id="t-title"></h1><p class="lead" id="t-lead"></p></div>
+<div class="tools"><a href="../" id="t-back"></a><div class="lang" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="zh">中文</button></div></div>
+</header>
+<main id="rows"></main>
+<div class="bottom">
+<section><h2 id="t-pats"></h2><div class="pats" id="pats"></div></section>
+<section><h2 id="t-exs"></h2><div id="exs"></div></section>
+</div>
+<p class="foot" id="t-foot"></p>
+</div>
+<div id="layer"></div>
+<script>
+{
+const C=['#2563eb','#059669','#ea580c','#7c3aed','#db2777','#0891b2','#ca8a04'];
+const UI={
+ title:{en:'Taxonomy of Recursion',zh:'递归分类'},
+ lead:{en:'A multidimensional classification: every recursive function takes one value on each dimension. 01–05 come from LYAH, OCaml, SICP, HtDP, DCIC and CLRS; 06–07 were added after checking 34 LeetCode problems. Click a card to see code and examples.',zh:'多维分类：一个递归函数在每个维度上各取一个值。01–05 来自 LYAH、OCaml、SICP、HtDP、DCIC、CLRS 六本教材，06–07 是对照 34 道 LeetCode 题后补充的。点击卡片可以查看代码和例子。'},
+ back:{en:'← Diagram Atlas',zh:'← 递归图谱'},
+ pats:{en:'Additional recursive patterns',zh:'补充模式'},
+ exs:{en:'Worked classifications',zh:'分类示例'},
+ more:{en:'Examples →',zh:'看例子 →'},
+ how:{en:'How to tell',zh:'如何判断'},
+ code:{en:'Code',zh:'代码'},
+ copy:{en:'Copy',zh:'复制'},copied:{en:'Copied',zh:'已复制'},
+ lcs:{en:'Examples',zh:'例子'},
+ newdim:{en:'New dimension',zh:'新增维度'},
+ close:{en:'Close',zh:'关闭'},
+ foot:{en:'Examples are LeetCode problem numbers where possible. None of the 34 problems uses nested recursion or corecursion, so those cards use textbook examples. Strategies in 05 are not exclusive. Dimensions 06–07 answer a point from the lab meeting: a demo that only updates a global variable does not show results returning and being combined.',zh:'示例尽量用 LeetCode 题号。这 34 道题里没有嵌套递归和余递归，这两张卡用的是教材例子。维度 05 的策略不互斥。维度 06、07 对应组会上提出的问题：如果演示只是在更新全局变量，就看不到结果逐层返回、再组合的过程。'}
+};
+const LC={
+ '206':['reverse-linked-list','Reverse Linked List','反转链表'],'94':['binary-tree-inorder-traversal','Binary Tree Inorder Traversal','二叉树的中序遍历'],
+ '617':['merge-two-binary-trees','Merge Two Binary Trees','合并二叉树'],'224':['basic-calculator','Basic Calculator','基本计算器'],
+ '736':['parse-lisp-expression','Parse Lisp Expression','Lisp 语法解析'],'1106':['parsing-a-boolean-expression','Parsing A Boolean Expression','解析布尔表达式'],
+ '50':['powx-n','Pow(x, n)','Pow(x, n)'],'241':['different-ways-to-add-parentheses','Different Ways to Add Parentheses','为运算表达式设计优先级'],
+ '395':['longest-substring-with-at-least-k-repeating-characters','Longest Substring with At Least K Repeating Characters','至少有 K 个重复字符的最长子串'],
+ '779':['k-th-symbol-in-grammar','K-th Symbol in Grammar','第 K 个语法符号'],'509':['fibonacci-number','Fibonacci Number','斐波那契数'],
+ '124':['binary-tree-maximum-path-sum','Binary Tree Maximum Path Sum','二叉树中的最大路径和'],'77':['combinations','Combinations','组合'],
+ '140':['word-break-ii','Word Break II','单词拆分 II'],'894':['all-possible-full-binary-trees','All Possible Full Binary Trees','所有可能的真二叉树'],
+ '1545':['find-kth-bit-in-nth-binary-string','Find Kth Bit in Nth Binary String','找出第 N 个二进制字符串中的第 K 位'],
+ '21':['merge-two-sorted-lists','Merge Two Sorted Lists','合并两个有序链表'],'234':['palindrome-linked-list','Palindrome Linked List','回文链表'],
+ '772':['basic-calculator-iii','Basic Calculator III','基本计算器 III'],'16.18':['pattern-matching-lcci','Pattern Matching LCCI','模式匹配',1],
+ '70':['climbing-stairs','Climbing Stairs','爬楼梯'],'300':['longest-increasing-subsequence','Longest Increasing Subsequence','最长递增子序列'],
+ '403':['frog-jump','Frog Jump','青蛙过河'],'116':['populating-next-right-pointers-in-each-node','Populating Next Right Pointers in Each Node','填充每个节点的下一个右侧节点指针'],
+ '968':['binary-tree-cameras','Binary Tree Cameras','监控二叉树'],'486':['predict-the-winner','Predict the Winner','预测赢家']
+};
+const w=t=>Math.max(26,String(t).length*7.8+12);
+const B=(x,y,t,h)=>`<rect class="bx${h?' hl':''}" x="${x-w(t)/2}" y="${y-11}" width="${w(t)}" height="22" rx="5"/><text x="${x}" y="${y+4.5}" text-anchor="middle">${t}</text>`;
+const A=(x1,y1,x2,y2,c,d)=>`<line class="${c?'lc2':'ln'}${d?' dash':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#${c?'mc':'mg'})"/>`;
+const T=(x,y,t,a)=>`<text class="t2" x="${x}" y="${y}" text-anchor="${a||'middle'}">${t}</text>`;
+const defs=`<defs><marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker><marker id="mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>`;
+const S=b=>`<svg viewBox="0 0 170 118" aria-hidden="true">${defs}${b}</svg>`;
+const cap={each:{en:'for each choice',zh:'每个选择一支'},down:{en:'state passed down',zh:'信息随参数下传'},up:{en:'work on return',zh:'返回时才计算'},comb:{en:'combine returns',zh:'组合返回值'},st:{en:'return a state set',zh:'返回一组状态'},se:{en:'write outside',zh:'写入外部变量'}};
+const G=L=>({
+ structural:S(B(85,14,'[1,2,3]')+A(85,25,85,36)+B(85,47,'[2,3]')+A(85,58,85,69)+B(85,80,'[3]')+A(85,91,85,99)+B(85,108,'[ ]',1)),
+ implicit:S(T(85,16,'"(1+(2-3))"')+A(85,24,85,36)+B(85,48,'+')+A(78,59,52,78)+A(92,59,118,78)+B(46,90,'1')+B(122,90,'( - )',1)),
+ generative:S(B(85,14,'[4,1,6,3,7]')+T(85,48,'partition')+A(70,26,40,78)+A(85,54,85,78)+A(100,26,130,78)+B(34,92,'[1,3]')+B(85,92,'4',1)+B(136,92,'[6,7]')),
+ linear:S(B(85,14,'f(3)')+A(85,25,85,36)+B(85,47,'f(2)')+A(85,58,85,69)+B(85,80,'f(1)')+A(85,91,85,99)+B(85,108,'f(0)',1)),
+ binary:S(B(85,14,'f(3)')+A(76,25,54,46)+A(94,25,118,46)+B(48,58,'f(2)')+B(124,58,'f(1)',1)+A(40,69,26,90)+A(56,69,70,90)+B(22,102,'f(1)',1)+B(76,102,'f(0)',1)),
+ multiple:S(B(85,16,'f')+A(80,27,30,74)+A(85,27,85,74)+A(90,27,140,74)+B(26,88,'f')+B(85,88,'f')+B(144,88,'f')+T(85,114,cap.each[L])),
+ tail:S(B(85,14,'f(3, 1)')+A(85,25,85,36)+B(85,47,'f(2, 3)')+A(85,58,85,69)+B(85,80,'f(1, 6)')+A(85,91,85,99)+B(85,108,'f(0, 6)',1)),
+ nontail:S(B(62,14,'3 × f(2)')+B(62,44,'2 × f(1)')+B(62,74,'1 × f(0)')+B(62,104,'return 1',1)+`<path class="lc2" d="M118 104 H138 V74 H122 M138 74 V44 H122 M138 44 V14 H122" marker-end="url(#mc)"/>`),
+ direct:S(B(70,70,'f')+`<path class="lc2" d="M80 60 C120 20,150 60,84 76" marker-end="url(#mc)"/>`),
+ mutual:S(B(40,60,'f')+B(130,60,'g')+`<path class="lc2" d="M52 50 Q85 18 118 50" marker-end="url(#mc)"/><path class="lc2" d="M118 70 Q85 102 52 70" marker-end="url(#mc)"/>`),
+ dc:S(B(85,14,'Problem')+A(72,25,44,46)+A(98,25,126,46)+B(40,58,'Sub A')+B(130,58,'Sub B')+A(46,69,74,92)+A(124,69,96,92)+B(85,104,'Combine',1)),
+ bt:S(`<circle class="bx" cx="85" cy="14" r="9"/><circle class="bx" cx="45" cy="52" r="9"/><circle class="bx" cx="125" cy="52" r="9"/><circle class="bx" cx="25" cy="94" r="9"/><circle class="bx" cx="65" cy="94" r="9"/><circle class="bx hl" cx="145" cy="94" r="9"/>`+A(78,20,51,45,1)+A(92,20,119,45,1)+A(40,60,29,85)+A(50,60,61,85)+A(130,60,141,85,1)+T(25,116,'×')+T(65,116,'×')+T(145,116,'✓')),
+ memo:S(B(85,14,'f(4)')+A(76,25,46,46)+A(94,25,124,46)+B(40,58,'f(3)')+B(130,58,'f(2)',1)+A(46,69,76,90)+B(85,102,'f(2)',1)+`<path class="lc2 dash" d="M108 102 C150 104,156 80,140 70"/>`+T(166,114,'cache','end')),
+ topdown:S(B(85,14,'node')+A(80,25,46,62,1)+A(90,25,124,62,1)+T(26,44,'d+1','start')+B(40,74,'child')+B(130,74,'child')+T(85,108,cap.down[L])),
+ bottomup:S(B(85,14,'node',1)+A(46,62,78,25,1)+A(124,62,92,25,1)+B(40,74,'child')+B(130,74,'child')+T(85,108,cap.up[L])),
+ inorder:S(B(85,18,'visit',1)+B(30,70,'left')+B(140,70,'right')+A(36,59,72,28)+A(98,28,134,59)+T(30,100,'①')+T(85,48,'②')+T(140,100,'③')),
+ retval:S(B(85,14,'a + b',1)+A(46,62,78,25,1)+A(124,62,92,25,1)+B(40,74,'a')+B(130,74,'b')+T(85,108,cap.comb[L])),
+ tuple:S(B(85,14,'(s0,s1,s2)',1)+A(46,62,74,25,1)+A(124,62,96,25,1)+B(40,74,'(…)')+B(130,74,'(…)')+T(85,108,cap.st[L])),
+ side:S(B(45,16,'node')+A(40,27,26,58)+A(50,27,64,58)+B(24,70,'·')+B(66,70,'·')+B(138,58,'ans',1)+`<path class="lc2 dash" d="M64 16 C110 12,130 30,136 46" marker-end="url(#mc)"/><path class="lc2 dash" d="M82 70 L114 62" marker-end="url(#mc)"/>`+T(85,108,cap.se[L]))
+});
+const E=(n,en,zh)=>({n,en,zh});
+const R=[
+ {n:'01',t:{en:'Subproblem formation',zh:'子问题从哪来'},q:{en:'Is each subproblem taken directly from the structure of the input?',zh:'子问题是直接从输入数据的结构里拿出来的吗？'},s:'HtDP · DCIC',cards:[
+  {id:'structural',t:{en:'Structural recursion',zh:'结构递归'},d:{en:'Follows the recursive shape of the input data: a list splits into first and rest, a tree into its subtrees.',zh:'顺着输入数据自身的递归结构拆：list 拆成 first 和 rest，tree 拆成子树。'},
+   h:{en:'Write the data definition. If every recursive call takes a piece that the definition names (rest, left, right), it is structural. HtDP: the template follows from the data definition.',zh:'先写出数据定义。如果每次递归调用拿的都是数据定义里有名字的部分（rest、left、right），就是结构递归。HtDP 的说法是：数据定义直接给出代码模板。'},
+   code:`def reverse(head):
+    if head is None or head.next is None:
+        return head
+    new_head = reverse(head.next)   # recurse on the rest
+    head.next.next = head
+    head.next = None
+    return new_head`,ex:[E('206','Recurses on head.next, the rest of the list.','递归处理 head.next，也就是 list 的 rest。'),E('94','Recurses on node.left and node.right.','递归处理 node.left 和 node.right。'),E('617','Walks two trees in step, subtree by subtree.','两棵树同时按子树逐层递归。')]},
+  {id:'implicit',t:{en:'Structural on implicit structure',zh:'隐式结构上的结构递归'},d:{en:'The structure is not given as data. It lives in the grammar of a string and appears while parsing. Added from LeetCode.',zh:'结构没有作为数据直接给出，而是藏在字符串的语法里，要边解析边递归。从 LeetCode 补充。'},
+   h:{en:'The input is a flat string, yet every "(" opens a smaller instance of the same problem. The recursion follows a parse tree that is never built.',zh:'输入是平铺的字符串，但每个 "(" 都打开了一个更小的同类问题。递归顺着一棵从没真正建出来的语法树走。'},
+   code:`def parse(s, i=0):          # returns (value, next index)
+    c = s[i]
+    if c in 'tf':
+        return c == 't', i + 1
+    op, i, vals = c, i + 2, []   # skip "op("
+    while s[i] != ')':
+        v, i = parse(s, i)       # one sub-expression
+        vals.append(v)
+        if s[i] == ',': i += 1
+    v = {'!': not vals[0], '&': all(vals), '|': any(vals)}[op]
+    return v, i + 1`,ex:[E('1106','Each "&(", "|(" or "!(" starts a nested sub-expression.','每个 "&("、"|("、"!(" 都开始一个嵌套子表达式。'),E('224','Parentheses nest expressions inside expressions.','括号让表达式套着表达式。'),E('736','let/add/mult forms nest like a Lisp syntax tree.','let、add、mult 像 Lisp 语法树一样层层嵌套。')]},
+  {id:'generative',t:{en:'Generative recursion',zh:'生成递归'},d:{en:'An algorithmic rule creates new subproblems: a partition, a half, a prefix to try.',zh:'由算法规则造出新的子问题，比如切分、取一半、试一个前缀。'},
+   h:{en:'The subproblem is computed, not read off the data, so termination needs its own argument (why does n // 2 reach 0?). HtDP §26.3 contrasts this with structural recursion.',zh:'子问题是算出来的，不是从数据上直接读出来的，所以终止性要另外论证（比如为什么 n // 2 一定会到 0）。HtDP §26.3 专门把它和结构递归对比。'},
+   code:`def pow(x, n):
+    if n == 0:
+        return 1
+    half = pow(x, n // 2)        # a new, generated subproblem
+    return half * half * (x if n % 2 else 1)`,ex:[E('50','Halves the exponent: n // 2 is not part of any data definition.','每次把指数减半：n // 2 不是任何数据定义里的组成部分。'),E('241','Splits the expression at every operator.','在每个运算符处把表达式切开。'),E('395','Splits the string at characters that appear fewer than k times.','在出现次数少于 k 的字符处把字符串切开。')]}]},
+ {n:'02',t:{en:'Recursive branching',zh:'调用分支'},q:{en:'How many recursive calls does one call make?',zh:'每次调用会产生几个递归子调用？'},s:'SICP',cards:[
+  {id:'linear',t:{en:'Linear recursion',zh:'线性递归'},d:{en:'At most one recursive call.',zh:'最多一个递归子调用。'},
+   h:{en:'Count the calls on each path through the body. One means the calls form a chain. Linear says nothing about cost: binary search is linear and O(log n).',zh:'数一数函数体每条执行路径上有几次调用，一次就说明调用会连成一条链。线性和复杂度无关：二分查找是线性递归，复杂度却是 O(log n)。'},
+   code:`def kth_grammar(n, k):
+    if n == 1:
+        return 0
+    parent = kth_grammar(n - 1, (k + 1) // 2)   # one call
+    return parent if k % 2 else 1 - parent`,ex:[E('779','One call to the parent row.','只调用一次，回到上一行的父位置。'),E('206','One call on the rest of the list.','只对 list 的 rest 调用一次。'),E('50','One call on n // 2, reused twice.','只调用一次 pow(x, n // 2)，结果用两次。')]},
+  {id:'binary',t:{en:'Binary recursion',zh:'二叉递归'},d:{en:'Exactly two recursive calls.',zh:'固定两个递归子调用。'},
+   h:{en:'Two calls on every non-base path; the calls form a binary tree. SICP §1.2.2 uses Fibonacci as its tree-recursion example.',zh:'每条非 base 路径上都有两次调用，调用会展开成一棵二叉树。SICP §1.2.2 用 Fibonacci 作为树形递归的例子。'},
+   code:`def merge_trees(a, b):
+    if a is None or b is None:
+        return a or b
+    a.val += b.val
+    a.left = merge_trees(a.left, b.left)
+    a.right = merge_trees(a.right, b.right)
+    return a`,ex:[E('509','fib(n-1) + fib(n-2).','fib(n-1) + fib(n-2)。'),E('124','One call per child.','对左右孩子各调用一次。'),E('617','Left pair and right pair.','左边一对、右边一对，各调用一次。')]},
+  {id:'multiple',t:{en:'Multiple recursion',zh:'多分支递归'},d:{en:'The number of calls depends on the data, usually a recursive call inside a loop.',zh:'分支数随数据而变，通常是写在 for 循环里的递归调用。'},
+   h:{en:'Look for a recursive call inside a loop over choices. The branching factor is not fixed in the code; this matters more than "more than two".',zh:'找写在"遍历所有选择"的循环里的递归调用。分支数在代码里不是固定的，这一点比"超过两个"更关键。'},
+   code:`def combine(n, k, start=1, path=None, out=None):
+    path, out = path or [], out if out is not None else []
+    if len(path) == k:
+        out.append(path[:]); return out
+    for x in range(start, n + 1):        # one branch per choice
+        path.append(x)
+        combine(n, k, x + 1, path, out)
+        path.pop()
+    return out`,ex:[E('77','One branch per remaining number.','剩下的每个数各开一支。'),E('140','One branch per dictionary word that matches the prefix.','能匹配前缀的每个单词各开一支。'),E('894','One branch per way to split the nodes between subtrees.','把节点分给左右子树的每种分法各开一支。')]}]},
+ {n:'03',t:{en:'Tail position',zh:'调用位置'},q:{en:'Is there work left after the recursive call returns?',zh:'子调用返回后，还有没有剩下的计算？'},s:'SICP · OCaml',cards:[
+  {id:'tail',t:{en:'Tail recursion',zh:'尾递归'},d:{en:'The recursive call is the last step and its result is returned directly.',zh:'递归调用是最后一步，它的结果被直接返回。'},
+   h:{en:'Check whether anything wraps the call: "return f(...)" with nothing around it. SICP calls the resulting process iterative. OCaml and Scheme reuse the frame; Python does not.',zh:'看调用外面有没有包着别的运算：只是 "return f(...)"，就是尾递归。SICP 把它产生的过程叫 iterative process。OCaml、Scheme 会复用栈帧，Python 不会。'},
+   code:`def kth_bit(n, k, flip=False):
+    if n == 1:
+        return '1' if flip else '0'
+    mid = 1 << (n - 1)
+    if k == mid:
+        return '0' if flip else '1'
+    if k < mid:
+        return kth_bit(n - 1, k, flip)            # tail call
+    return kth_bit(n - 1, 2 * mid - k, not flip)  # tail call`,ex:[E('1545','Both recursive calls are returned as-is; the flip is carried as a parameter.','两个递归调用都被原样返回，取反的状态作为参数往下带。'),E('206','The accumulator version: rev(nxt, node) is the last step.','累加器写法：rev(nxt, node) 就是最后一步。')]},
+  {id:'nontail',t:{en:'Non-tail recursion',zh:'非尾递归'},d:{en:'Work remains after the recursive call returns.',zh:'子调用返回之后还要继续计算。'},
+   h:{en:'Something uses the returned value: n * f(n-1), node.next = f(...), max(left, right). The stack grows first and unwinds with the pending work.',zh:'返回值还要被用到：n * f(n-1)、node.next = f(...)、max(left, right)。调用栈先长高，再带着没做完的运算一层层回收。'},
+   code:`def merge(a, b):
+    if a is None or b is None:
+        return a or b
+    if a.val <= b.val:
+        a.next = merge(a.next, b)   # link after the call returns
+        return a
+    b.next = merge(a, b.next)
+    return b`,ex:[E('21','Links the node after the call returns.','调用返回后才把节点接上。'),E('234','Compares values while the stack unwinds.','在调用栈回收的过程中比较节点值。'),E('124','Combines the two child gains after both return.','两个孩子都返回后，才把它们的增益合起来。')]}]},
+ {n:'04',t:{en:'Call relationship',zh:'函数关系'},q:{en:'Does the function call itself, or come back through another function?',zh:'函数是直接调用自己，还是经过别的函数绕回来？'},s:'OCaml · HtDP',cards:[
+  {id:'direct',t:{en:'Direct recursion',zh:'直接递归'},d:{en:'A function calls itself.',zh:'函数直接调用自身。'},
+   h:{en:'The function name appears in its own body.',zh:'函数名出现在它自己的函数体里。'},
+   code:`def fact(n):
+    return 1 if n == 0 else n * fact(n - 1)`,ex:[E('509','fib calls fib.','fib 调用 fib。'),E('21','merge calls merge.','merge 调用 merge。')]},
+  {id:'mutual',t:{en:'Indirect / mutual recursion',zh:'相互递归'},d:{en:'Two or more functions call each other, as in a parser: expr → term → factor → expr.',zh:'两个以上函数互相调用，比如解析器里的 expr → term → factor → expr。'},
+   h:{en:'Follow the call graph: a cycle through several functions. It often mirrors data definitions that refer to each other (HtDP Part IV) or grammar rules.',zh:'沿着调用关系图找：几个函数之间形成一个环。它常常对应互相引用的数据定义（HtDP Part IV）或语法规则。'},
+   code:`def expr(t):                 # expr := term (('+'|'-') term)*
+    v = term(t)
+    while t and t[0] in '+-':
+        op = t.pop(0); r = term(t)
+        v = v + r if op == '+' else v - r
+    return v
+
+def term(t):                 # term := number | '(' expr ')'
+    tok = t.pop(0)
+    if tok == '(':
+        v = expr(t); t.pop(0)    # back to expr: mutual recursion
+        return v
+    return int(tok)`,ex:[E('224','expr and term call each other through parentheses.','expr 和 term 借助括号互相调用。'),E('772','Adds a factor level for * and /.','为 * 和 / 再加一层 factor。'),E('736','evaluate calls helpers for let/add/mult, which call evaluate.','evaluate 调用处理 let、add、mult 的函数，这些函数再调用 evaluate。')]}]},
+ {n:'05',t:{en:'Problem-solving strategy',zh:'求解策略（可叠加）'},q:{en:'How are the subproblems organised and solved? Not exclusive.',zh:'子问题按什么策略组织和求解？可以同时有好几个。'},s:'CLRS · HtDP',cards:[
+  {id:'dc',t:{en:'Divide-and-conquer',zh:'分治'},d:{en:'Divide, solve the parts recursively, combine the results.',zh:'分解问题，递归求解各部分，再组合结果。'},
+   h:{en:'Three visible steps: split, recurse on each part, combine. CLRS Chapter 4 analyses these with recurrences.',zh:'能看出三步：切分，对每部分递归，合并。CLRS 第 4 章用递推式分析这类算法。'},
+   code:`def longest(s, k):
+    if len(s) < k:
+        return 0
+    for c in set(s):
+        if s.count(c) < k:                        # divide at c
+            return max(longest(t, k) for t in s.split(c))  # conquer + combine
+    return len(s)`,ex:[E('395','Divide at rare characters, combine with max.','在稀有字符处切分，用 max 合并。'),E('241','Divide at each operator, combine every pair of results.','在每个运算符处切分，把两边结果两两组合。'),E('50','Divide the exponent, combine by squaring.','切分指数，平方后合并。')]},
+  {id:'bt',t:{en:'Backtracking',zh:'回溯'},d:{en:'Try a choice, explore, undo it and try the next.',zh:'做一个选择往下探，走不通就撤销，换下一个。'},
+   h:{en:'Look for a choose / recurse / un-choose triple (append, call, pop) and pruning that cuts dead branches.',zh:'找"选择、递归、撤销"三步（append、调用、pop），以及剪掉死路的剪枝。'},
+   code:`def solve(path, start):
+    if is_complete(path):
+        out.append(path[:]); return
+    for choice in candidates(path, start):
+        if not ok(path, choice): continue   # prune
+        path.append(choice)                 # choose
+        solve(path, next_start(choice))     # explore
+        path.pop()                          # un-choose`,ex:[E('77','Choose a number, recurse, pop it.','选一个数，递归，再 pop 掉。'),E('16.18','Try lengths for a and b, backtrack on mismatch.','尝试 a、b 各自的长度，匹配不上就回退。'),E('140','Try each word as the next piece of the sentence.','依次尝试每个单词作为句子的下一段。')]},
+  {id:'memo',t:{en:'Memoized recursion',zh:'记忆化递归'},d:{en:'Cache results of solved subproblems: top-down dynamic programming.',zh:'缓存已解子问题的结果，也就是自顶向下的动态规划。'},
+   h:{en:'The same arguments recur in the call tree and a cache (dict, @cache) stops recomputation. Keep it apart from plain recursion when teaching: DP often brings arrays and iteration.',zh:'同样的参数在调用树里反复出现，用缓存（dict、@cache）避免重复计算。教学时最好把它和普通递归分开：DP 往往会带进数组和迭代。'},
+   code:`from functools import cache
+
+@cache
+def climb(n):
+    if n <= 1:
+        return 1
+    return climb(n - 1) + climb(n - 2)`,ex:[E('70','climb(n-1) + climb(n-2) with a cache.','带缓存的 climb(n-1) + climb(n-2)。'),E('300','Best length ending at each index, cached.','缓存以每个下标结尾的最长长度。'),E('403','Cache (stone, last jump) states.','缓存 (石头, 上一跳距离) 状态。')]}]},
+ {n:'06',t:{en:'Work timing',zh:'计算发生的时机'},q:{en:'Does the real work happen before the calls, between them, or after they return?',zh:'真正的计算发生在调用之前、两次调用之间，还是返回之后？'},s:{en:'Added from LeetCode',zh:'从 LeetCode 补充'},isNew:1,cards:[
+  {id:'topdown',t:{en:'Top-down / pre-order',zh:'下行时计算'},d:{en:'Work happens before the calls; information such as depth or path goes down as parameters.',zh:'进入子调用前先处理，深度、路径这类信息作为参数往下传。'},
+   h:{en:'The useful lines come before the recursive calls and results are not combined on the way back.',zh:'有用的代码写在递归调用之前，返回时不需要再组合结果。'},
+   code:`def connect(node):
+    if node is None or node.left is None:
+        return
+    node.left.next = node.right            # work first
+    if node.next:
+        node.right.next = node.next.left
+    connect(node.left)                     # then recurse
+    connect(node.right)`,ex:[E('116','Wires next pointers, then recurses.','先接好 next 指针，再递归。'),E('77','The partial path is passed down.','把已选的部分路径往下传。'),E('16.18','The current position in the pattern goes down.','把模式串里的当前位置往下传。')]},
+  {id:'inorder',t:{en:'In-between / in-order',zh:'调用之间计算'},d:{en:'Work happens between two recursive calls; Hanoi moves a disk here.',zh:'在两次子调用之间做事，Hanoi 的移盘也属于这一种。'},
+   h:{en:'There is a statement between the first and second recursive call, and order matters.',zh:'第一次和第二次递归调用之间夹着一条语句，而且顺序很关键。'},
+   code:`def inorder(node, out):
+    if node is None:
+        return
+    inorder(node.left, out)
+    out.append(node.val)          # between the two calls
+    inorder(node.right, out)`,ex:[E('94','Visit the node between left and right.','在左右两次调用之间访问当前节点。')]},
+  {id:'bottomup',t:{en:'Bottom-up / post-order',zh:'返回时计算'},d:{en:'Work waits for the results of the calls. This is the passive flow learners most often miss.',zh:'等子调用的结果回来以后再算。这正是学生最容易漏掉的 passive flow。'},
+   h:{en:'The useful lines come after the calls and use their return values. ITiCSE 2010: students follow the calls down but not the returns.',zh:'有用的代码写在递归调用之后，并且用到它们的返回值。ITiCSE 2010 的研究发现：学生能跟着调用往下走，却跟不上返回的过程。'},
+   code:`def height(node):
+    if node is None:
+        return 0
+    l = height(node.left)         # go down first
+    r = height(node.right)
+    return 1 + max(l, r)          # work on the way back`,ex:[E('124','Gains are combined after both children return.','两个孩子都返回后才组合增益。'),E('968','Camera state is decided from the children\'s states.','根据孩子的状态决定当前节点的摄像头状态。'),E('21','Links nodes while unwinding.','在回收时把节点接起来。')]}]},
+ {n:'07',t:{en:'Result passing',zh:'结果怎样传回'},q:{en:'Does the answer come back as a return value, or is it written to outside state?',zh:'子问题的答案是通过返回值传回来，还是写进外部变量？'},s:{en:'Added from LeetCode',zh:'从 LeetCode 补充'},isNew:1,cards:[
+  {id:'retval',t:{en:'Return-value composition',zh:'返回值组合'},d:{en:'Functional style: sub-results come back as return values and are combined. What HtDP and SICP teach.',zh:'函数式写法：子结果作为返回值传回来再组合。HtDP、SICP 讲的就是这一种。'},
+   h:{en:'No variable outside the function changes; the answer is the return value of the top call.',zh:'函数外面没有变量被修改，答案就是最顶层调用的返回值。'},
+   code:`OPS = {'+': int.__add__, '-': int.__sub__, '*': int.__mul__}
+
+def ways(e):
+    if e.isdigit():
+        return [int(e)]
+    return [OPS[c](a, b)
+            for i, c in enumerate(e) if c in OPS
+            for a in ways(e[:i])
+            for b in ways(e[i + 1:])]`,ex:[E('241','Lists of results are returned and crossed.','返回结果列表，再两两组合。'),E('21','The merged list is the return value.','合并后的链表就是返回值。'),E('617','The merged tree is returned up.','合并后的树逐层返回。')]},
+  {id:'tuple',t:{en:'Multi-state return',zh:'返回多个状态'},d:{en:'Each call returns several states and the parent chooses among them: tree DP.',zh:'每层返回一组状态，由父节点挑选、组合，也就是树形 DP。'},
+   h:{en:'The return value is a tuple of alternatives, not one answer. The final answer is picked at the root.',zh:'返回值是几种可能情况组成的元组，而不是一个答案。最后在根节点挑出答案。'},
+   code:`INF = float('inf')
+
+def dfs(node):   # (camera here, covered by child, not covered)
+    if node is None:
+        return INF, 0, INF
+    L, R = dfs(node.left), dfs(node.right)
+    cam = 1 + min(L) + min(R)
+    covered = min(L[0] + min(R[0], R[1]), R[0] + min(L[0], L[1]))
+    bare = L[1] + R[1]
+    return cam, covered, bare
+# answer: min(cam, covered) at the root`,ex:[E('968','Three camera states per node.','每个节点返回三种摄像头状态。'),E('486','Returns the score difference for the player to move.','返回轮到的玩家能拿到的分差。')]},
+  {id:'side',t:{en:'Side effect / shared state',zh:'写入共享状态'},d:{en:'The answer is written to a global or result list; the return value only helps.',zh:'把答案写进全局变量或结果列表，返回值只起辅助作用。'},
+   h:{en:'Look for nonlocal, self.ans, or an out list appended inside the recursion. This is the "global variable" picture: results do not visibly return and combine.',zh:'找 nonlocal、self.ans，或者在递归里 append 的结果列表。这就是"更新全局变量"的画面：看不到结果逐层返回、再组合。'},
+   code:`def max_path_sum(root):
+    best = float('-inf')
+    def gain(node):
+        nonlocal best
+        if node is None:
+            return 0
+        l = max(gain(node.left), 0)
+        r = max(gain(node.right), 0)
+        best = max(best, node.val + l + r)   # side effect
+        return node.val + max(l, r)          # helper return value
+    gain(root)
+    return best`,ex:[E('124','Global best plus a one-sided return value.','全局 best，加上只返回单边增益的返回值。'),E('94','Appends to an output list.','往输出列表里 append。'),E('77','Copies finished paths into the result list.','把完成的路径复制进结果列表。')]}]}
+];
+const P=[
+ {id:'acc',t:{en:'Accumulator',zh:'累加器递归'},d:{en:'Carry accumulated state down the calls.',zh:'把累积的状态沿调用往下传。'},h:{en:'An extra parameter holds the answer so far; often makes the function tail recursive.',zh:'多一个参数存放目前为止的答案，往往能让函数变成尾递归。'},code:`def rev(node, prev=None):
+    if node is None:
+        return prev
+    nxt, node.next = node.next, prev
+    return rev(nxt, node)`,ex:[E('206','prev accumulates the reversed part.','prev 累积已经反转好的部分。')]},
+ {id:'sim',t:{en:'Simultaneous',zh:'同步递归'},d:{en:'Recurse over two structures at once.',zh:'同时递归处理两个结构。'},h:{en:'Two inputs shrink together; base cases cover either one running out.',zh:'两个输入一起缩小，base case 要处理任意一个先用完的情况。'},code:`def merge(a, b):
+    if a is None or b is None:
+        return a or b
+    ...`,ex:[E('21','Two lists.','两个链表。'),E('617','Two trees.','两棵树。')]},
+ {id:'seq',t:{en:'Self-similar sequence',zh:'自相似序列'},d:{en:'Trace position k back through the generation rule.',zh:'沿生成规则把第 k 位倒推回上一代。'},h:{en:'Row n is built from row n-1, so the answer at k depends on one position in the previous row.',zh:'第 n 行由第 n-1 行生成，所以第 k 位只取决于上一行的某一个位置。'},code:`def kth_grammar(n, k):
+    if n == 1:
+        return 0
+    p = kth_grammar(n - 1, (k + 1) // 2)
+    return p if k % 2 else 1 - p`,ex:[E('779','0 → 01, 1 → 10.','0 → 01，1 → 10。'),E('1545','S(n) = S(n-1) + "1" + reverse(invert(S(n-1))).','S(n) = S(n-1) + "1" + reverse(invert(S(n-1)))。')]},
+ {id:'mm',t:{en:'Minimax',zh:'对抗递归'},d:{en:'Players alternate; each level flips the point of view.',zh:'两个玩家交替，每层换视角、翻转得分。'},h:{en:'The subtraction (or max/min swap) between levels is the turn change.',zh:'层与层之间的减法（或者 max、min 互换）就代表换人。'},code:`def diff(i, j):    # best score difference for the player to move
+    if i == j:
+        return nums[i]
+    return max(nums[i] - diff(i + 1, j), nums[j] - diff(i, j - 1))`,ex:[E('486','Take from either end; the opponent moves next.','从任意一端取数，然后轮到对手。')]},
+ {id:'nest',t:{en:'Nested',zh:'嵌套递归'},d:{en:'A recursive result is the argument of another recursive call.',zh:'把递归结果当作另一次递归调用的参数。'},h:{en:'A call appears inside the argument list of a call. None of the 34 LeetCode problems does this.',zh:'某次调用出现在另一次调用的参数里。34 道 LeetCode 题里没有这种写法。'},code:`def A(m, n):
+    if m == 0: return n + 1
+    if n == 0: return A(m - 1, 1)
+    return A(m - 1, A(m, n - 1))`,ex:[]},
+ {id:'co',t:{en:'Corecursion',zh:'余递归'},d:{en:'Keep producing data, possibly forever.',zh:'不断产生数据，可以是无限的。'},h:{en:'The definition builds output instead of consuming input; lazy evaluation takes only what is needed (LYAH: repeat, cycle).',zh:'定义是在产生输出，而不是消解输入；惰性求值只取需要的部分（LYAH 里的 repeat、cycle）。'},code:`-- Haskell
+ones = 1 : ones
+nats = 0 : map (+1) nats
+take 5 nats   -- [0,1,2,3,4]`,ex:[]}
+];
+const K=[{t:{en:'LeetCode 124 · Maximum path sum',zh:'LeetCode 124 · 二叉树最大路径和'},v:[['Structural','结构递归'],['Binary','二叉'],['Non-tail','非尾递归'],['Direct','直接递归'],['None','无'],['Bottom-up','返回时计算'],['Return + global max','返回值 + 写全局 max']]},
+ {t:{en:'LeetCode 77 · Combinations',zh:'LeetCode 77 · 组合'},v:[['Generative','生成递归'],['Multiple','多分支'],['Non-tail','非尾递归'],['Direct','直接递归'],['Backtracking','回溯'],['Top-down','下行时计算'],['Side effect','写入结果列表']]}];
+const all={};R.forEach((r,i)=>r.cards.forEach(c=>{all[c.id]={...c,c:C[i],row:r}}));P.forEach(p=>{all[p.id]={...p,c:'#64748b',row:{n:'+',t:UI.pats}}});
+let L='en';try{L=localStorage.getItem('rt-lang')||(navigator.language||'').startsWith('zh')&&'zh'||'en'}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const tx=o=>typeof o=='string'?o:o[L];
+const sub=o=>L=='zh'?o.en:o.zh;
+const chips=ex=>ex.map(e=>`<span>${e.n=='16.18'?'LC 16.18':'LC '+e.n}</span>`).join('');
+const card=(c,g)=>`<button class="card" data-id="${c.id}" aria-haspopup="dialog"><h3>${tx(c.t)}<small>${sub(c.t)}</small></h3><p>${tx(c.d)}</p>${g?g[c.id]||'':''}<div class="ex">${chips(c.ex)}<span class="more">${UI.more[L]}</span></div></button>`;
+const render=()=>{
+ document.documentElement.lang=L=='zh'?'zh-CN':'en';document.title=UI.title.en+(L=='zh'?' · 递归分类':'');
+ ['title','lead','back','pats','exs','foot'].forEach(k=>$('#t-'+k).textContent=UI[k][L]);
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));
+ const g=G(L);
+ $('#rows').innerHTML=R.map((r,i)=>`<section class="row" style="--c:${C[i]}"><div class="lab"><span class="num">${r.n}</span><h2>${tx(r.t)}</h2><p>${tx(r.q)}</p><span class="src">${tx(r.s)}</span>${r.isNew?`<span class="new">${UI.newdim[L]}</span>`:''}</div><div class="cards" style="--n:${r.cards.length}">${r.cards.map(c=>card(c,g)).join('')}</div></section>`).join('');
+ $('#pats').innerHTML=P.map(p=>card(p)).join('');
+ const dn=R.map(r=>tx(r.t));
+ $('#exs').innerHTML=K.map(k=>`<h3 style="font:700 16px var(--body);margin:0 0 8px">${tx(k.t)}</h3><div class="cls">${k.v.map((v,i)=>`<span style="--c:${C[i]}"><i></i>${dn[i]}</span><b style="--c:${C[i]}">${L=='zh'?v[1]:v[0]}</b>`).join('')}</div>`).join('');
+ const open=location.hash.slice(1);if(all[open])sheet(open,true);else $('#layer').innerHTML='';
+};
+let last=null;
+const sheet=(id,keep)=>{const c=all[id];if(!c)return;if(!keep)last=document.activeElement;
+ const g=G(L);const big=(g[id]||'').replace('viewBox','viewBox');
+ const link=n=>{const m=LC[n];if(!m)return '#';return (m[3]||L=='zh'?'https://leetcode.cn/problems/':'https://leetcode.com/problems/')+m[0]+'/'};
+ $('#layer').innerHTML=`<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" style="--c:${c.c}">
+ <div class="sh-head"><div class="sh-top"><div><div class="dim">${c.row.n} · ${esc(tx(c.row.t))}</div><h3 id="sh-t">${esc(tx(c.t))}<small>${esc(sub(c.t))}</small></h3></div><button class="x" data-close aria-label="${UI.close[L]}">×</button></div></div>
+ <div class="sh-body"><p>${esc(tx(c.d))}</p>${big?`<div class="dg">${big}</div>`:''}
+ <div><h4>${UI.how[L]}</h4><p>${esc(tx(c.h))}</p></div>
+ <div><div class="codehd"><h4>${UI.code[L]}</h4><button class="copy" id="cp">${UI.copy[L]}</button></div><pre><code>${esc(c.code)}</code></pre></div>
+ ${c.ex.length?`<div><h4>${UI.lcs[L]}</h4><div class="lcl">${c.ex.map(e=>{const m=LC[e.n];return `<div class="lci"><span class="no">${e.n}</span><a href="${link(e.n)}" target="_blank" rel="noopener">${m?esc(L=='zh'?m[2]:m[1]):e.n}</a><p>${esc(e[L])}</p></div>`}).join('')}</div></div>`:''}
+ </div></div>`;
+ if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
+ $('.sheet .x').focus();
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(c.code);$('#cp').textContent=UI.copied[L]}catch(e){}};
+};
+const close=()=>{$('#layer').innerHTML='';history.replaceState(null,'',location.pathname+location.search);if(last&&document.contains(last))last.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('.card');if(b){sheet(b.dataset.id);return}if(e.target.closest('[data-close]'))close();
+ const lb=e.target.closest('.lang button');if(lb){L=lb.dataset.l;try{localStorage.setItem('rt-lang',L)}catch(e){}render()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('.sheet'))close()});
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(all[id])sheet(id,true);else if($('.sheet'))$('#layer').innerHTML=''});
+render();
+}
+</script>
+</body>
+</html>
