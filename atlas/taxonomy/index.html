@@ -37,9 +37,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,40px);l
 .dt tr.dstart td.kc{border-top:none}
 .row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 14px;min-height:72px;width:100%}
 .row:hover{background:var(--accent-soft)}
-.row.sup{background:#FCE3CF}.row.sup:hover{background:#F8D3B5}
 .legend{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin:0 0 10px}
-.legend .sw{width:22px;height:14px;border-radius:3px;background:#FCE3CF;border:1px solid #EFBF98}
+.tag.sp{background:var(--purple);border-color:var(--purple);color:#fff}
 .row:focus-visible,.lang:focus-visible,a:focus-visible,.x:focus-visible,.copy:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .row .txt{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:44ch}
 .row .nm{font-weight:700;font-size:16px;display:block}
@@ -132,7 +131,7 @@ html:has(.lb),body:has(.lb){overflow:hidden}
 <div class="topline"><h1 id="t-title"></h1><div class="toplinks"><a class="lang" href="../" id="t-back"></a><button class="lang" data-l="en">English</button><button class="lang" data-l="zh">中文</button></div></div>
 </header>
 <p class="reading-guide" id="t-lead"></p>
-<p class="legend"><span class="sw" aria-hidden="true"></span><span id="t-legend"></span></p>
+<p class="legend"><span class="tag sp" id="t-sup"></span><span id="t-legend"></span></p>
 <div class="tables" id="tables"></div>
 </div>
 <div id="layer"></div>
@@ -156,7 +155,8 @@ const UI={
  slides:{en:n=>n+' slides',zh:n=>n+' 张幻灯片'},edl:{en:'The editorial for this problem is premium-only.',zh:'这道题的官方题解需要会员。'},has:{en:'has scraped solution diagrams',zh:'有爬取到的题解图示'},
  newdim:{en:'New dimension',zh:'新增维度'},
  close:{en:'Close',zh:'关闭'},
- legend:{en:'Light orange: types that Inkursion supports today.',zh:'浅橘色：Inkursion 目前已支持的类型。'}
+ sup:{en:'Supported',zh:'已支持'},
+ legend:{en:'Inkursion supports this type today.',zh:'Inkursion 目前已支持这个类型。'}
 };
 const LC={
  '206':['reverse-linked-list','Reverse Linked List','反转链表'],'94':['binary-tree-inorder-traversal','Binary Tree Inorder Traversal','二叉树的中序遍历'],
@@ -441,12 +441,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const tx=o=>typeof o=='string'?o:o[L];
 const sub=o=>L=='zh'?o.en:'';
 const SUP=new Set(['structural','implicit','linear','binary','multiple','nontail','direct','topdown','bottomup','retval']);
-const rowBtn=(c,g)=>`<button class="row${SUP.has(c.id)?' sup':''}" data-id="${c.id}" aria-haspopup="dialog"><span class="txt"><span class="nm">${esc(tx(c.t))}${c.ex.map(e=>{const h=hasFig(e.n);return `<span class="tag lc${h?' has':''}"${h?` title="${UI.has[L]}"`:''}>LC ${e.n}</span>`}).join('')}</span>${sub(c.t)?`<span class="zh">${esc(sub(c.t))}</span>`:''}<span class="ds">${esc(tx(c.d))}</span></span>${g&&g[c.id]?`<span class="ic">${g[c.id]}</span>`:''}</button>`;
+const rowBtn=(c,g)=>`<button class="row" data-id="${c.id}" aria-haspopup="dialog"><span class="txt"><span class="nm">${esc(tx(c.t))}${SUP.has(c.id)?`<span class="tag sp">${UI.sup[L]}</span>`:''}${c.ex.map(e=>{const h=hasFig(e.n);return `<span class="tag lc${h?' has':''}"${h?` title="${UI.has[L]}"`:''}>LC ${e.n}</span>`}).join('')}</span>${sub(c.t)?`<span class="zh">${esc(sub(c.t))}</span>`:''}<span class="ds">${esc(tx(c.d))}</span></span>${g&&g[c.id]?`<span class="ic">${g[c.id]}</span>`:''}</button>`;
 const group=(c,n,t,q,src,isNew,rows)=>`<tbody style="--c:${c}">${rows.map((r,j)=>`<tr${j==0?' class="dstart"':''}>${j==0?`<th class="cc" rowspan="${rows.length}" scope="rowgroup">${n?`<span class="n">${n}</span>`:''}<span class="t">${esc(t)}</span>${isNew?`<span class="new">${UI.newdim[L]}</span>`:''}<span class="q">${esc(q)}</span></th><th class="dc" rowspan="${rows.length}">${esc(src)}</th>`:''}<td class="kc">${r}</td></tr>`).join('')}</tbody>`;
 const thead=`<thead><tr><th>${UI.c1[L]}</th><th>${UI.c2[L]}</th><th>${UI.c3[L]}</th></tr></thead>`;
 const render=()=>{
  document.documentElement.lang=L=='zh'?'zh-CN':'en';document.title=UI.title.en+(L=='zh'?' · 递归分类':'');
- ['title','lead','back','legend'].forEach(k=>$('#t-'+k).textContent=UI[k][L]);$('#t-back').href=L=='zh'?'../zh/':'../';
+ ['title','lead','back','sup','legend'].forEach(k=>$('#t-'+k).textContent=UI[k][L]);$('#t-back').href=L=='zh'?'../zh/':'../';
  document.querySelectorAll('button.lang').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));
  const g=G(L);
  const tb=list=>`<table class="dt">${thead}${list.map(i=>{const r=R[i];return group(C[i],r.n,tx(r.t),tx(r.q),tx(r.s),r.isNew,r.cards.map(c=>rowBtn(c,g)))}).join('')}</table>`;
