@@ -290,21 +290,26 @@ const R=[
    h:{en:'The function name appears in its own body.',zh:'函数名出现在它自己的函数体里。'},
    code:`def fact(n):
     return 1 if n == 0 else n * fact(n - 1)`,ex:[]},
-  {id:'mutual',t:{en:'Indirect / mutual recursion',zh:'相互递归'},d:{en:'Two or more functions call each other, as in a parser: expr → term → factor → expr.',zh:'两个以上函数互相调用，比如解析器里的 expr → term → factor → expr。'},
+  {id:'mutual',t:{en:'Indirect / mutual recursion',zh:'相互递归'},d:{en:'Two or more functions call each other, as in a parser: expr → factor → expr.',zh:'两个以上函数互相调用，比如解析器里的 expr → factor → expr。'},
    h:{en:'Follow the call graph: a cycle through several functions. It often mirrors data definitions that refer to each other (HtDP Part IV) or grammar rules.',zh:'沿着调用关系图找：几个函数之间形成一个环。它常常对应互相引用的数据定义（HtDP Part IV）或语法规则。'},
-   code:`def expr(t):                 # expr := term (('+'|'-') term)*
-    v = term(t)
+   code:`def calculate(s):
+    return expr(re.findall(r'\\d+|[-+()]', s))   # tokens
+
+def expr(t):                 # expr := factor (('+'|'-') factor)*
+    v = factor(t)
     while t and t[0] in '+-':
-        op = t.pop(0); r = term(t)
+        op = t.pop(0); r = factor(t)
         v = v + r if op == '+' else v - r
     return v
 
-def term(t):                 # term := number | '(' expr ')'
+def factor(t):               # factor := '-' factor | number | '(' expr ')'
     tok = t.pop(0)
+    if tok == '-':
+        return -factor(t)        # unary minus: -(2+3)
     if tok == '(':
         v = expr(t); t.pop(0)    # back to expr: mutual recursion
         return v
-    return int(tok)`,ex:[E('224','expr and term call each other through parentheses.','expr 和 term 借助括号互相调用。'),E('772','Adds a factor level for * and /.','为 * 和 / 再加一层 factor。')]}]},
+    return int(tok)`,ex:[E('224','A minority approach: 8 of the 189 top solutions parse with expr and factor calling each other; most use a stack, or one function that calls itself at each "(".','少数解法：189 篇高票题解里只有 8 篇用 expr 和 factor 互相调用来解析；大多数用栈，或者用一个函数在遇到"("时调用自己。'),E('772','Premium. Adds a term level for * and / between expr and factor.','会员题。在 expr 和 factor 之间为 * 和 / 加一层 term。')]}]},
  {n:'05',t:{en:'Problem-solving strategy',zh:'解题策略'},q:{en:'How are the subproblems organised and solved? Not exclusive.',zh:'子问题按什么策略组织和求解？可以同时有好几个。'},s:'CLRS · HtDP',cards:[
   {id:'dc',t:{en:'Divide-and-conquer',zh:'分治'},d:{en:'Divide, solve the parts recursively, combine the results.',zh:'分解问题，递归求解各部分，再组合结果。'},
    h:{en:'Three visible steps: split, recurse on each part, combine. CLRS Chapter 4 analyses these with recurrences.',zh:'能看出三步：切分，对每部分递归，合并。CLRS 第 4 章用递推式分析这类算法。'},
