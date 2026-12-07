@@ -94,6 +94,11 @@ pre{margin:0;background:#F7F8FA;border:1px solid var(--hair);color:var(--ink);pa
 .lci a:hover{text-decoration:underline}
 .tag.lc.has{background:var(--accent-soft);border-color:var(--accent);color:#7A3A12}
 .tag.lc.has::after{content:" ▣";font-size:9px}
+.sc-ed{border-top:1px solid var(--hair);margin-top:6px;padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.ed-ap{font-size:13.5px;font-weight:700;margin:0}
+.ed-badge{font:700 10.5px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;background:#1C2128;color:#fff;padding:4px 7px;border-radius:4px;margin-right:6px}
+.thumb .n{position:absolute;right:4px;bottom:4px;font:700 10.5px/1 var(--body);background:#1C2128;color:#fff;padding:4px 6px;border-radius:3px}
+.sc-locked{font-size:13px;color:var(--muted);margin:6px 0 0}
 .sc{border-top:1px solid var(--hair);margin-top:6px;padding-top:10px;display:flex;flex-direction:column;gap:6px}
 .sc-hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
 .sc-sub{font:500 12.5px var(--mono);color:var(--muted)}
@@ -143,7 +148,9 @@ const UI={
  copy:{en:'Copy',zh:'复制'},copied:{en:'Copied',zh:'已复制'},
  lcs:{en:'Examples',zh:'例子'},
  scd:{en:'Solution diagrams from LeetCode',zh:'LeetCode 题解里的图示'},scc:{en:'Check:',zh:'核对：'},sco:{en:'Original solution ↗',zh:'原题解 ↗'},
- scn:{en:'No scraped diagram for this problem yet.',zh:'这道题还没有爬取到的图示。'},has:{en:'has scraped solution diagrams',zh:'有爬取到的题解图示'},
+ scn:{en:'No scraped diagram for this problem yet.',zh:'这道题还没有爬取到的图示。'},
+ edh:{en:'Official editorial',zh:'官方题解（Editorial）'},edo:{en:'Editorial ↗',zh:'官方题解 ↗'},edb:{en:'Editorial',zh:'官方'},
+ slides:{en:n=>n+' slides',zh:n=>n+' 张幻灯片'},edl:{en:'The editorial for this problem is premium-only.',zh:'这道题的官方题解需要会员。'},has:{en:'has scraped solution diagrams',zh:'有爬取到的题解图示'},
  newdim:{en:'New dimension',zh:'新增维度'},
  close:{en:'Close',zh:'关闭'},
  foot:{en:'Each LeetCode problem appears as an example once. None of the 34 problems uses nested recursion or corecursion, so those two cards show textbook code.',zh:'每道 LeetCode 题只作为例子出现一次。34 道题里没有嵌套递归和余递归，这两张卡用的是教材代码。'}
@@ -425,7 +432,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const tx=o=>typeof o=='string'?o:o[L];
 const sub=o=>L=='zh'?o.en:'';
-const rowBtn=(c,g)=>`<button class="row" data-id="${c.id}" aria-haspopup="dialog"><span class="txt"><span class="nm">${esc(tx(c.t))}${c.ex.map(e=>{const h=scr(e.n);return `<span class="tag lc${h?' has':''}"${h?` title="${UI.has[L]}"`:''}>LC ${e.n}</span>`}).join('')}</span>${sub(c.t)?`<span class="zh">${esc(sub(c.t))}</span>`:''}<span class="ds">${esc(tx(c.d))}</span></span>${g&&g[c.id]?`<span class="ic">${g[c.id]}</span>`:''}</button>`;
+const rowBtn=(c,g)=>`<button class="row" data-id="${c.id}" aria-haspopup="dialog"><span class="txt"><span class="nm">${esc(tx(c.t))}${c.ex.map(e=>{const h=hasFig(e.n);return `<span class="tag lc${h?' has':''}"${h?` title="${UI.has[L]}"`:''}>LC ${e.n}</span>`}).join('')}</span>${sub(c.t)?`<span class="zh">${esc(sub(c.t))}</span>`:''}<span class="ds">${esc(tx(c.d))}</span></span>${g&&g[c.id]?`<span class="ic">${g[c.id]}</span>`:''}</button>`;
 const group=(c,n,t,q,src,isNew,rows)=>`<tbody style="--c:${c}">${rows.map((r,j)=>`<tr${j==0?' class="dstart"':''}>${j==0?`<th class="cc" rowspan="${rows.length}" scope="rowgroup">${n?`<span class="n">${n}</span>`:''}<span class="t">${esc(t)}</span>${isNew?`<span class="new">${UI.newdim[L]}</span>`:''}<span class="q">${esc(q)}</span></th><th class="dc" rowspan="${rows.length}">${esc(src)}</th>`:''}<td class="kc">${r}</td></tr>`).join('')}</tbody>`;
 const thead=`<thead><tr><th>${UI.c1[L]}</th><th>${UI.c2[L]}</th><th>${UI.c3[L]}</th></tr></thead>`;
 const render=()=>{
@@ -443,6 +450,16 @@ const render=()=>{
 // scraped LeetCode solution diagrams, shared with the atlas (../data.json, ../data_zh.json)
 const SC={en:{},zh:{}};let SCX=[];
 const scr=n=>{const m=LC[n];return m&&SC[L][m[0]]&&SC[L][m[0]].length?SC[L][m[0]]:null};
+let ED={};
+const edOf=n=>{const m=LC[n];const e=m&&ED[m[0]];return e&&e.figures&&e.figures.length?e:null};
+const hasFig=n=>!!(scr(n)||edOf(n));
+const edHTML=n=>{const m=LC[n];const e=m&&ED[m[0]];if(!e)return '';
+ if(!e.figures.length)return e.status=='locked'?`<p class="sc-locked">${UI.edl[L]}</p>`:'';
+ return `<div class="sc-ed"><div class="sc-hd"><h4><span class="ed-badge">${UI.edb[L]}</span>${UI.edh[L]}</h4><a href="${esc(e.url)}" target="_blank" rel="noopener">${UI.edo[L]}</a></div>
+ ${e.figures.map(f=>{const x={title:e.title||'',sub:'Editorial'+(f.approach?' · '+f.approach:''),imgs:f.imgs.map(im=>({...im,src:'../'+im.src}))};const xi=SCX.push(x)-1;
+  const shown=f.kind=='slides'?[0]:x.imgs.map((_,j)=>j);
+  return `<div class="sc-item">${f.approach?`<p class="ed-ap">${esc(f.approach)}</p>`:''}<div class="thumbs${shown.length==1?' one':''}">${shown.map(j=>{const im=x.imgs[j];return `<button class="thumb" data-sx="${xi}" data-si="${j}" aria-label="${esc(x.title)} ${esc(f.approach||'')} ${j+1}"><img src="${im.src}" alt="${esc(x.title)} · ${esc(f.approach||'Editorial')} ${j+1}" loading="lazy" width="${im.w}" height="${im.h}">${f.kind=='slides'?`<span class="n">${UI.slides[L](x.imgs.length)}</span>`:''}</button>`}).join('')}</div></div>`}).join('')}</div>`};
+fetch('../editorials.json').then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d){ED=d;render()}});
 const scHTML=n=>{const list=scr(n);if(!list)return '';
  return `<div class="sc"><h4>${UI.scd[L]}</h4>${list.map(x=>{const xi=SCX.push(x)-1;
   return `<div class="sc-item"><div class="sc-hd"><span class="sc-sub">${esc(x.sub||'')}</span><a href="${esc(x.link)}" target="_blank" rel="noopener">${UI.sco[L]}</a></div>
@@ -474,7 +491,7 @@ const sheet=(id,keep)=>{const c=all[id];if(!c)return;SCX=[];if(!keep)last=docume
  <div class="sh-body"><p>${esc(tx(c.d))}</p>${big?`<div class="dg">${big}</div>`:''}
  <div><h4>${UI.how[L]}</h4><p>${esc(tx(c.h))}</p></div>
  <div><div class="codehd"><h4>${UI.code[L]}</h4><button class="copy" id="cp">${UI.copy[L]}</button></div><pre><code>${esc(c.code)}</code></pre></div>
- ${c.ex.length?`<div><h4>${UI.lcs[L]}</h4><div class="lcl">${c.ex.map(e=>{const m=LC[e.n];return `<div class="lci"><div class="tl"><span class="no">LC ${e.n}</span>${m?esc(L=='zh'?m[2]:m[1]):e.n}</div><p>${esc(e[L])}</p><a href="${link(e.n)}" target="_blank" rel="noopener">${L=='zh'?'在 LeetCode 打开 →':'Open on LeetCode →'}</a>${scHTML(e.n)}</div>`}).join('')}</div></div>`:''}
+ ${c.ex.length?`<div><h4>${UI.lcs[L]}</h4><div class="lcl">${c.ex.map(e=>{const m=LC[e.n];return `<div class="lci"><div class="tl"><span class="no">LC ${e.n}</span>${m?esc(L=='zh'?m[2]:m[1]):e.n}</div><p>${esc(e[L])}</p><a href="${link(e.n)}" target="_blank" rel="noopener">${L=='zh'?'在 LeetCode 打开 →':'Open on LeetCode →'}</a>${edHTML(e.n)}${scHTML(e.n)}</div>`}).join('')}</div></div>`:''}
  </div></div>`;
  if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
  $('.sheet .x').focus();
